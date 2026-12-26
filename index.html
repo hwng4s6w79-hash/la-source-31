@@ -46,14 +46,361 @@
     </section>
     <p class="notice">Prototype de présentation. Les articles, prix, moyens de paiement, livraison et coordonnées seront ajoutés après validation. Aucun achat n'est activé pour le moment.</p>
   </main>
+  
+<section id="wheel-section">
+  <h2>🎡 ROUE DE LA FORTUNE</h2>
+  <p>Tente ta chance !</p>
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="600" height="600"></canvas>
+  </div>
+  <button id="spin">TOURNER</button>
+  <h3 id="result">Bonne chance !</h3>
+</section>
+
   <nav>
     <a href="#"><b>⌂</b>Accueil</a><a href="#catalogue"><b>▦</b>Menu</a><a href="#"><b>♡</b>Favoris</a><a href="#"><b>◉</b>Profil</a>
   </nav>
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
       Telegram.WebApp.ready();
-      Telegram.WebApp.expand();
+      Telegram.WebApp.expand(); 
+(() => {
+  const canvas = document.getElementById("wheel");
+  const ctx = canvas.getContext("2d");
+  const button = document.getElementById("spin");
+  const result = document.getElementById("result");
+
+  const prizes = [
+    {name:"-10 %", chance:26},
+    {name:"-20 %", chance:19},
+    {name:"Livraison offerte", chance:15},
+    {name:"30 € offerts", chance:10},
+    {name:"1 ARTICLE OFFERT", chance:3},
+    {name:"Petit cadeau", chance:12},
+    {name:"Retente ta chance", chance:15}
+  ];
+
+  const colors = [
+    "#0756a5","#087fc5","#06366e",
+    "#00aaff","#102b59","#0874a8","#071b3c"
+  ];
+
+  const slice = 2 * Math.PI / prizes.length;
+  let angle = 0;
+  let spinning = false;
+
+  function draw() {
+    ctx.clearRect(0,0,600,600);
+    const cx=300, cy=300, radius=290;
+
+    prizes.forEach((p,i)=>{
+      const start=-Math.PI/2+i*slice+angle;
+      const end=start+slice;
+
+      ctx.beginPath();
+      ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,radius,start,end);
+      ctx.closePath();
+      ctx.fillStyle=colors[i];
+      ctx.fill();
+      ctx.strokeStyle="#65d9ff";
+      ctx.lineWidth=3;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.rotate(start+slice/2);
+      ctx.textAlign="right";
+      ctx.fillStyle="white";
+      ctx.font="bold 19px Arial";
+      ctx.shadowColor="#00aaff";
+      ctx.shadowBlur=8;
+      ctx.fillText(p.name,260,7);
+      ctx.restore();
+    });
+
+    ctx.beginPath();
+    ctx.arc(cx,cy,35,0,Math.PI*2);
+    ctx.fillStyle="#00152e";
+    ctx.fill();
+    ctx.strokeStyle="#45d4ff";
+    ctx.lineWidth=5;
+    ctx.stroke();
+  }
+
+  function choosePrize() {
+    let n=Math.random()*100;
+    for(const p of prizes) {
+      n-=p.chance;
+      if(n<0) return prizes.indexOf(p);
+    }
+    return 0;
+  }
+
+  draw();
+
+  button.addEventListener("click",()=>{
+    if(spinning) return;
+    spinning=true;
+    button.disabled=true;
+
+    const index=choosePrize();
+    const target=2*Math.PI*5 + (Math.PI/2-(index+0.5)*slice);
+    const initial=angle;
+    const duration=5000;
+    const began=performance.now();
+
+    function animate(now) {
+      const t=Math.min((now-began)/duration,1);
+      const ease=1-Math.pow(1-t,5);
+      angle=initial+target*ease;
+      draw();
+
+      if(t<1) requestAnimationFrame(animate);
+      else {
+        angle=((angle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+        spinning=false;
+        button.disabled=false;
+        result.textContent="Résultat : "+prizes[index].name+" !";
+      }
+    }
+    requestAnimationFrame(animate);
+  });
+})();
+
+      
+      
     }
   </script>
+  
+<section id="wheel-section">
+  <h2>🎡 ROUE DE LA FORTUNE</h2>
+  <p>Tente ta chance !</p>
+
+  <div class="wheel-wrap">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="600" height="600"></canvas>
+  </div>
+
+  <button id="spin">TOURNER</button>
+  <h3 id="result">Bonne chance !</h3>
+</section>
+
+<style>
+#wheel-section {
+  text-align:center;
+  padding:25px 12px;
+  color:white;
+}
+#wheel-section h2 {
+  color:#20baff;
+  text-shadow:0 0 15px #008cff;
+}
+.wheel-wrap {
+  position:relative;
+  width:min(88vw,360px);
+  margin:25px auto;
+  filter:drop-shadow(0 0 18px #008cff);
+}
+#wheel {
+  width:100%;
+  border-radius:50%;
+  border:6px solid #21baff;
+  box-shadow:0 0 25px #008cff;
+}
+.pointer {
+  position:absolute;
+  z-index:2;
+  top:-13px;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:17px solid transparent;
+  border-right:17px solid transparent;
+  border-top:35px solid white;
+  filter:drop-shadow(0 0 8px #00aaff);
+}
+#spin {
+  background:linear-gradient(90deg,#006eff,#00d5ff);
+  border:0;
+  border-radius:30px;
+  padding:16px 45px;
+  color:white;
+  font-weight:bold;
+  font-size:18px;
+  box-shadow:0 0 22px #008cff;
+}
+#spin:disabled {opacity:.5}
+#result {
+  color:#40caff;
+  text-shadow:0 0 12px #008cff;
+}
+  
+#wheel-section {
+  text-align:center;
+  padding:25px 12px;
+  color:white;
+}
+#wheel-section h2 {
+  color:#20baff;
+  text-shadow:0 0 15px #008cff;
+}
+.wheel-wrap {
+  position:relative;
+  width:min(88vw,360px);
+  margin:25px auto;
+  filter:drop-shadow(0 0 18px #008cff);
+}
+#wheel {
+  width:100%;
+  border-radius:50%;
+  border:6px solid #21baff;
+  box-shadow:0 0 25px #008cff;
+}
+.pointer {
+  position:absolute;
+  z-index:2;
+  top:-13px;
+  left:50%;
+  transform:translateX(-50%);
+  border-left:17px solid transparent;
+  border-right:17px solid transparent;
+  border-top:35px solid white;
+}
+#spin {
+  background:linear-gradient(90deg,#006eff,#00d5ff);
+  border:0;
+  border-radius:30px;
+  padding:16px 45px;
+  color:white;
+  font-weight:bold;
+  font-size:18px;
+  box-shadow:0 0 22px #008cff;
+}
+#spin:disabled {opacity:.5}
+#result {
+  color:#40caff;
+  text-shadow:0 0 12px #008cff;
+}
+
+</style>
+
+<script>
+(() => {
+  const canvas = document.getElementById("wheel");
+  const ctx = canvas.getContext("2d");
+  const button = document.getElementById("spin");
+  const result = document.getElementById("result");
+
+  const prizes = [
+    {name:"-10 %", chance:26},
+    {name:"-20 %", chance:19},
+    {name:"Livraison offerte", chance:15},
+    {name:"30 € offerts", chance:10},
+    {name:"1 ARTICLE OFFERT", chance:3},
+    {name:"Petit cadeau", chance:12},
+    {name:"Retente ta chance", chance:15}
+  ];
+
+  const colors = ["#0756a5","#087fc5","#06366e",
+                  "#00aaff","#102b59","#0874a8","#071b3c"];
+
+  const total = prizes.reduce((s,p)=>s+p.chance,0);
+  let angle = 0;
+  let spinning = false;
+
+  function draw() {
+    const cx=300, cy=300, radius=290;
+    ctx.clearRect(0,0,600,600);
+    let start=-Math.PI/2;
+
+    prizes.forEach((p,i)=>{
+      const arc=2*Math.PI*p.chance/total;
+      ctx.beginPath();
+      ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,radius,start+angle,start+arc+angle);
+      ctx.closePath();
+      ctx.fillStyle=colors[i];
+      ctx.fill();
+      ctx.strokeStyle="#65d9ff";
+      ctx.lineWidth=3;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.rotate(start+arc/2+angle);
+      ctx.textAlign="right";
+      ctx.fillStyle="white";
+      ctx.font="bold 22px Arial";
+      ctx.shadowColor="#00aaff";
+      ctx.shadowBlur=8;
+      ctx.fillText(p.name,260,8);
+      ctx.restore();
+      start+=arc;
+    });
+
+    ctx.beginPath();
+    ctx.arc(cx,cy,35,0,Math.PI*2);
+    ctx.fillStyle="#00152e";
+    ctx.fill();
+    ctx.strokeStyle="#45d4ff";
+    ctx.lineWidth=5;
+    ctx.stroke();
+  }
+
+  function choosePrize() {
+    let n=Math.random()*total;
+    for(const p of prizes) {
+      n-=p.chance;
+      if(n<0) return p;
+    }
+    return prizes[0];
+  }
+
+  draw();
+
+  button.addEventListener("click",()=>{
+    if(spinning) return;
+    spinning=true;
+    button.disabled=true;
+    result.textContent="La roue tourne...";
+
+    const prize=choosePrize();
+    let start=-Math.PI/2;
+    let target=0;
+
+    for(const p of prizes) {
+      const arc=2*Math.PI*p.chance/total;
+      if(p===prize) {
+        target=start+arc/2;
+        break;
+      }
+      start+=arc;
+    }
+
+    const finalAngle =
+      2*Math.PI*6 + (Math.PI*1.5-target);
+    const initial=angle;
+    const duration=5000;
+    const began=performance.now();
+
+    function animate(now) {
+      const t=Math.min((now-began)/duration,1);
+      const ease=1-Math.pow(1-t,5);
+      angle=initial+finalAngle*ease;
+      draw();
+
+      if(t<1) requestAnimationFrame(animate);
+      else {
+        spinning=false;
+        button.disabled=false;
+        result.textContent="Résultat : "+prize.name+" !";
+      }
+    }
+    requestAnimationFrame(animate);
+  });
+})();
+</script>
+
 </body>
 </html>
