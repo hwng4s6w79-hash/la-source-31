@@ -17,6 +17,20 @@
   border-radius: 50%;
   object-fit: cover;
 }
+    .logo {
+  border-radius: 50%;
+  box-shadow: 0 0 12px #087bff, 0 0 28px #00aaff;
+  animation: logoGlow 2s infinite alternate;
+}
+
+@keyframes logoGlow {
+  from {
+    box-shadow: 0 0 8px #087bff;
+  }
+  to {
+    box-shadow: 0 0 22px #00aaff, 0 0 40px #006bff;
+  }
+}
     h1{font-size:30px;letter-spacing:2px;margin:18px 0 5px;text-shadow:0 0 16px #008cff}
     .sub{color:var(--muted);font-size:13px;letter-spacing:2px}
     .hero{border:1px solid #087bdc88;background:linear-gradient(135deg,#061a31,#07101f);border-radius:20px;padding:18px;margin:8px 0 22px;box-shadow:0 0 24px #007bff22}
