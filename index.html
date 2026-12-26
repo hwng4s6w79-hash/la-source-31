@@ -43,19 +43,8 @@
     <section class="grid">
       <article class="product"><div class="placeholder">✦</div><h3>FÉSTIF ❄️🦄🍪🍭</h3><p>QUALITÉ PREMIUM ⭐️ </p></article>
       <article class="product"><div class="placeholder">◈</div><h3>DOUCE 🍫🍁🚬</h3><p>QUALITÉ PREMIUM ⭐️</p></article>
-    </section>
-    <p class="notice">Prototype de présentation. Les articles, prix, moyens de paiement, livraison et coordonnées seront ajoutés après validation. Aucun achat n'est activé pour le moment.</p>
-  </main>
+    
   
-<section id="wheel-section">
-  <h2>🎡 ROUE DE LA FORTUNE</h2>
-  <p>Tente ta chance !</p>
-  <div class="wheel-wrap">
-    <div class="pointer"></div>
-    <canvas id="wheel" width="600" height="600"></canvas>
-  </div>
-  <button id="spin">TOURNER</button>
-  <h3 id="result">Bonne chance !</h3>
 </section>
 
   <nav>
@@ -65,111 +54,6 @@
     if (window.Telegram && window.Telegram.WebApp) {
       Telegram.WebApp.ready();
       Telegram.WebApp.expand(); 
-(() => {
-  const canvas = document.getElementById("wheel");
-  const ctx = canvas.getContext("2d");
-  const button = document.getElementById("spin");
-  const result = document.getElementById("result");
-
-  const prizes = [
-    {name:"-10 %", chance:26},
-    {name:"-20 %", chance:19},
-    {name:"Livraison offerte", chance:15},
-    {name:"30 € offerts", chance:10},
-    {name:"1 ARTICLE OFFERT", chance:3},
-    {name:"Petit cadeau", chance:12},
-    {name:"Retente ta chance", chance:15}
-  ];
-
-  const colors = [
-    "#0756a5","#087fc5","#06366e",
-    "#00aaff","#102b59","#0874a8","#071b3c"
-  ];
-
-  const slice = 2 * Math.PI / prizes.length;
-  let angle = 0;
-  let spinning = false;
-
-  function draw() {
-    ctx.clearRect(0,0,600,600);
-    const cx=300, cy=300, radius=290;
-
-    prizes.forEach((p,i)=>{
-      const start=-Math.PI/2+i*slice+angle;
-      const end=start+slice;
-
-      ctx.beginPath();
-      ctx.moveTo(cx,cy);
-      ctx.arc(cx,cy,radius,start,end);
-      ctx.closePath();
-      ctx.fillStyle=colors[i];
-      ctx.fill();
-      ctx.strokeStyle="#65d9ff";
-      ctx.lineWidth=3;
-      ctx.stroke();
-
-      ctx.save();
-      ctx.translate(cx,cy);
-      ctx.rotate(start+slice/2);
-      ctx.textAlign="right";
-      ctx.fillStyle="white";
-      ctx.font="bold 19px Arial";
-      ctx.shadowColor="#00aaff";
-      ctx.shadowBlur=8;
-      ctx.fillText(p.name,260,7);
-      ctx.restore();
-    });
-
-    ctx.beginPath();
-    ctx.arc(cx,cy,35,0,Math.PI*2);
-    ctx.fillStyle="#00152e";
-    ctx.fill();
-    ctx.strokeStyle="#45d4ff";
-    ctx.lineWidth=5;
-    ctx.stroke();
-  }
-
-  function choosePrize() {
-    let n=Math.random()*100;
-    for(const p of prizes) {
-      n-=p.chance;
-      if(n<0) return prizes.indexOf(p);
-    }
-    return 0;
-  }
-
-  draw();
-
-  button.addEventListener("click",()=>{
-    if(spinning) return;
-    spinning=true;
-    button.disabled=true;
-
-    const index=choosePrize();
-    const target=2*Math.PI*5 + (Math.PI/2-(index+0.5)*slice);
-    const initial=angle;
-    const duration=5000;
-    const began=performance.now();
-
-    function animate(now) {
-      const t=Math.min((now-began)/duration,1);
-      const ease=1-Math.pow(1-t,5);
-      angle=initial+target*ease;
-      draw();
-
-      if(t<1) requestAnimationFrame(animate);
-      else {
-        angle=((angle%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
-        spinning=false;
-        button.disabled=false;
-        result.textContent="Résultat : "+prizes[index].name+" !";
-      }
-    }
-    requestAnimationFrame(animate);
-  });
-})();
-
-      
       
     }
   </script>
