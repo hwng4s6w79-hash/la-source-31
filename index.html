@@ -31,6 +31,19 @@
   object-fit: cover;
   border-radius: 11px;
 }
+.product {
+  border: 1px solid #087bff;
+  animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+  from {
+    box-shadow: 0 0 8px #087bff;
+  }
+  to {
+    box-shadow: 0 0 25px #00aaff, 0 0 40px #006bff;
+  }
+}
   </style>
 </head>
 <body>
@@ -47,7 +60,7 @@
     </section>
     <h2 class="section-title" id="catalogue">Nos produits 🍭</h2>
     <section class="grid">
-      <article class="product"><img src="A3.png.PNG" alt="Photo article" class="product-photo"><h3>FÉSTIF ❄️🦄🍪🍭</h3><p>QUALITÉ PREMIUM ⭐️ </p></article>
+      <article class="product"><img src="A3.png.PNG" alt="Photo article" class="product-photo"><h3>FÉSTIF ❄️🦄🍪</h3><p>QUALITÉ PREMIUM ⭐️ </p></article>
       <article class="product"><img src="A2.png.PNG" alt="Photo article" class="product-photo"><h3>DOUCE 🍫🍁🚬</h3><p>QUALITÉ PREMIUM ⭐️</p></article>
     
   
