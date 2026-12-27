@@ -933,6 +933,56 @@ opacity: 0.25;
   border-radius: 12px;
   display: block;
 }
+  
+.album-prices {
+  width: 100%;
+  margin-top: 10px;
+  color: white;
+}
+
+.album-prices summary {
+  cursor: pointer;
+  font-weight: bold;
+  text-align: center;
+  padding: 9px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #087dcc, #00baff);
+  list-style: none;
+}
+
+.album-prices summary::-webkit-details-marker {
+  display: none;
+}
+
+.album-prices[open] summary {
+  background: #005b9e;
+}
+
+.price-list {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #10243a;
+}
+
+.price-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 2px;
+  border-bottom: 1px solid #29445d;
+  font-size: 13px;
+}
+
+.price-option:last-child {
+  border-bottom: none;
+}
+
+.price-option strong {
+  color: #21baff;
+  font-size: 15px;
+}
+
 </style>
 
 <script>
