@@ -450,12 +450,21 @@ background: rgba(0, 234, 255, 0.18);
   
 </section>
     <section id="festifPanel" class="category-panel">
+      
+<div class="festif-welcome">
+  <h2>BIENVENUE DANS NOTRE UNIVERS FESTIF</h2>
+  <p>Découvrez nos albums et laissez-vous tenter !</p>
+  <button class="festif-start" onclick="document.getElementById('festifProducts').scrollIntoView({behavior:'smooth'})">
+    C'EST PARTI !
+  </button>
+</div>
+
      <h2 class="festif-title">
   <span class="festif-star">★</span>
   NOS BEST SELLERS
   <span class="festif-star">★</span>
 </h2>
-  <div class="category-products">
+ <div class="category-products" id="festifProducts">
 
     <article class="category-item">
       <img
@@ -1219,6 +1228,43 @@ opacity: 0.25;
 
 .festif-title {
   min-width: 0;
+}
+
+.festif-welcome {
+  background: rgba(5, 20, 42, 0.95);
+  border: 1px solid #087dcc;
+  border-radius: 25px;
+  padding: 22px 15px;
+  margin: 20px 15px 30px;
+  text-align: center;
+  box-shadow: 0 0 18px rgba(0, 140, 255, 0.25);
+}
+
+.festif-welcome h2 {
+  color: white;
+  white-space: nowrap;
+  font-size: clamp(13px, 4vw, 22px);
+  text-shadow: 0 0 12px #008cff;
+  margin-bottom: 15px;
+}
+
+.festif-welcome p {
+  color: #b9d2ed;
+  white-space: nowrap;
+  font-size: clamp(10px, 3vw, 15px);
+  margin-bottom: 20px;
+}
+
+.festif-start {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #087dff, #00c5f5);
+  box-shadow: 0 0 18px rgba(0, 160, 255, 0.5);
 }
 
 </style>
