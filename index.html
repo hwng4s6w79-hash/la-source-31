@@ -740,15 +740,20 @@ opacity: 0.25;
   const ctx = canvas.getContext("2d");
   const button = document.getElementById("spin");
   const result = document.getElementById("result");
-
-  const prizes = [
-    ...Array.from({length:16}, () => ({name:"RETENTE", chance:1})),
-    ...Array.from({length:5}, () => ({name:"-10 %", chance:1})),
-    ...Array.from({length:4}, () => ({name:"-20 %", chance:1})),
-    ...Array.from({length:3}, () => ({name:"LIVRAISON", chance:1})),
+const prizes = [
+    ...Array(16).fill({name:"RETENTE", chance:1}),
+    ...Array(5).fill({name:"-10 %", chance:1}),
+    ...Array(4).fill({name:"-20 %", chance:1}),
+    ...Array(3).fill({name:"LIVRAISON", chance:1}),
     {name:"20 € OFFERTS", chance:1},
     {name:"1 PRODUIT OFFERT", chance:1}
 ];
+
+// Mélange aléatoire des 30 cases
+for (let i = prizes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [prizes[i], prizes[j]] = [prizes[j], prizes[i]];
+}
   const colors = ["#0756a5","#087fc5","#06366e",
                   "#00aaff","#102b59","#0874a8","#071b3c"];
 
@@ -785,7 +790,20 @@ opacity: 0.25;
       ctx.restore();
       start+=arc;
     });
+// 30 petites LED autour de la roue
+for (let i = 0; i < 30; i++) {
+    const a = (2 * Math.PI * i / 30) - Math.PI / 2;
+    const x = cx + Math.cos(a) * (radius - 8);
+    const y = cy + Math.sin(a) * (radius - 8);
 
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#d9fbff";
+    ctx.shadowColor = "#00eaff";
+    ctx.shadowBlur = 14;
+    ctx.fill();
+}
+ctx.shadowBlur = 0;
     ctx.beginPath();
     ctx.arc(cx,cy,35,0,Math.PI*2);
     ctx.fillStyle="#00152e";
