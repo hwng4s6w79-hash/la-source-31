@@ -1064,11 +1064,15 @@ localStorage.setItem("roueDate", Date.now());
   const panel = document.getElementById("festifPanel");
   const catalogue = document.querySelector(".grid");
   const back = document.getElementById("backFestif");
+  const wheel = document.getElementById("wheel-section");
+const reviews = document.querySelector(".reviews");
 
   if (!trigger || !panel || !catalogue || !back) return;
 
   function openFestif() {
     catalogue.style.display = "none";
+    if (wheel) wheel.style.display = "none";
+if (reviews) reviews.style.display = "none";
     panel.classList.add("active");
     panel.scrollIntoView({ behavior: "smooth" });
   }
@@ -1076,6 +1080,8 @@ localStorage.setItem("roueDate", Date.now());
   function closeFestif() {
     panel.classList.remove("active");
     catalogue.style.display = "grid";
+    if (wheel) wheel.style.display = "";
+if (reviews) reviews.style.display = "";
     catalogue.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -1087,6 +1093,7 @@ localStorage.setItem("roueDate", Date.now());
 
   setTimeout(openFestif, 550);
 });
+  back.addEventListener("click", closeFestif);
 })();
 </script>
     <script>
@@ -1095,6 +1102,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const panel = document.getElementById("doucePanel");
   const catalogue = document.querySelector("section.grid");
   const back = document.getElementById("backDouce");
+  const wheel = document.getElementById("wheel-section");
+const reviews = document.querySelector(".reviews");
 
   if (!trigger || !panel || !catalogue || !back) {
     console.error("Élément DOUCE introuvable");
@@ -1103,6 +1112,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   trigger.addEventListener("click", () => {
     catalogue.style.display = "none";
+    if (wheel) wheel.style.display = "none";
+if (reviews) reviews.style.display = "none";
     panel.style.display = "block";
     panel.classList.add("active");
   window.scrollTo({
@@ -1114,6 +1125,8 @@ document.addEventListener("DOMContentLoaded", () => {
     panel.classList.remove("active");
     panel.style.display = "none";
     catalogue.style.display = "grid";
+    if (wheel) wheel.style.display = "";
+if (reviews) reviews.style.display = "";
  window.scrollTo({
     top: catalogue.getBoundingClientRect().top + window.scrollY - 100,
     behavior: "smooth"
