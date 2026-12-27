@@ -1444,11 +1444,12 @@ localStorage.setItem("roueDate", Date.now());
   const back = document.getElementById("backFestif");
   const wheel = document.getElementById("wheel-section");
 const reviews = document.querySelector(".reviews");
-
+const hero = document.querySelector(".hero");
   if (!trigger || !panel || !catalogue || !back) return;
 
   function openFestif() {
     catalogue.style.display = "none";
+    if (hero) hero.style.display = "none";
     if (wheel) wheel.style.display = "none";
 if (reviews) reviews.style.display = "none";
     panel.classList.add("active");
@@ -1457,6 +1458,7 @@ if (reviews) reviews.style.display = "none";
 
   function closeFestif() {
     panel.classList.remove("active");
+    if (hero) hero.style.display = "";
     catalogue.style.display = "grid";
     if (wheel) wheel.style.display = "";
 if (reviews) reviews.style.display = "";
