@@ -983,6 +983,49 @@ opacity: 0.25;
   font-size: 15px;
 }
 
+.album-prices summary {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #d6a532;
+  background: linear-gradient(110deg, #5c3b00, #d6a532, #fff0a0, #a87500);
+  color: #ffffff;
+  box-shadow:
+    0 0 8px rgba(255, 190, 40, 0.6),
+    0 0 18px rgba(255, 190, 40, 0.35);
+  animation: goldGlow 2s ease-in-out infinite alternate;
+}
+
+.album-prices summary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,0.8),
+    transparent
+  );
+  transform: skewX(-25deg);
+  animation: goldShine 3s infinite;
+}
+
+@keyframes goldShine {
+  0% { left: -100%; }
+  100% { left: 160%; }
+}
+
+@keyframes goldGlow {
+  from {
+    box-shadow: 0 0 6px #b8860b;
+  }
+  to {
+    box-shadow: 0 0 18px #ffd700, 0 0 30px #daa520;
+  }
+}
+
 </style>
 
 <script>
