@@ -450,8 +450,10 @@ background: rgba(0, 234, 255, 0.18);
   
 </section>
     <section id="festifPanel" class="category-panel">
-  <h2 class="section-title">FESTIF</h2>
-
+      <h2 class="festif-title">
+  NOS BEST SELLERS
+  <span class="festif-star">★</span>
+</h2>
   <div class="category-products">
 
     <article class="category-item">
@@ -1098,6 +1100,53 @@ opacity: 0.25;
   }
   to {
     box-shadow: 0 0 18px #ffd700, 0 0 30px #daa520;
+  }
+}
+
+.festif-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 5px #00baff,
+    0 0 12px #008cff,
+    0 0 25px #008cff,
+    0 0 40px #00baff;
+  animation: blueNeon 2s ease-in-out infinite alternate;
+}
+
+.festif-star {
+  display: inline-block;
+  color: #ffd700;
+  font-size: 32px;
+  text-shadow:
+    0 0 5px #ffd700,
+    0 0 12px #ffb700,
+    0 0 25px #ffae00;
+  animation: starMove 2s ease-in-out infinite;
+}
+
+@keyframes blueNeon {
+  from {
+    text-shadow: 0 0 6px #008cff, 0 0 15px #008cff;
+  }
+  to {
+    text-shadow: 0 0 12px #00c8ff, 0 0 30px #008cff, 0 0 45px #00baff;
+  }
+}
+
+@keyframes starMove {
+  0%, 100% {
+    transform: translateY(0) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) rotate(15deg) scale(1.2);
   }
 }
 
