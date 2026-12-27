@@ -511,7 +511,7 @@ background: rgba(0, 234, 255, 0.18);
 </section>
   <nav>
     <a href="index.html"><b>⌂</b>Accueil</a>
-<a href="#catalogue" onclick="this.classList.remove('menu-glow'); void this.offsetWidth; this.classList.add('menu-glow')"><b>▦</b>Menu</a>
+<a href="#catalogue" onclick="this.animate([{boxShadow:'none',outline:'0 solid transparent'},{boxShadow:'0 0 22px #00eaff',outline:'2px solid #00eaff',background:'rgba(0,234,255,.25)'},{boxShadow:'none',outline:'0 solid transparent'}],{duration:1300,easing:'ease-in-out'})"><b>▦</b>Menu</a>
 <a href="#favoris"><b>♡</b>Favoris</a>
 <a href="#profil"><b>⊙</b>Profil</a>
   </nav>
