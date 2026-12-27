@@ -571,14 +571,24 @@ background: rgba(0, 234, 255, 0.18);
   filter:drop-shadow(0 0 8px #00aaff);
 }
 #spin {
-  background:linear-gradient(90deg,#006eff,#00d5ff);
-  border:0;
-  border-radius:30px;
-  padding:16px 45px;
-  color:white;
-  font-weight:bold;
-  font-size:18px;
-  box-shadow:0 0 22px #008cff;
+    background: linear-gradient(110deg, #ff3cac, #ff8a00, #ffe600, #00eaff, #087bff);
+    background-size: 300% 300%;
+    animation: festiveButton 3s ease infinite;
+    border: 2px solid #ffffff;
+    border-radius: 35px;
+    padding: 18px 48px;
+    color: white;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px #00eaff, 0 0 30px #ff3cac;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes festiveButton {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 #spin:disabled {opacity:.5}
 #result {
