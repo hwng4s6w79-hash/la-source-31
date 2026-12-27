@@ -742,12 +742,12 @@ opacity: 0.25;
   const result = document.getElementById("result");
 
   const prizes = [
-    {name:"-10 %", chance:17},
-    {name:"-20 %", chance:12},
-    {name:"Livraison offerte", chance:10},
-    {name:"20 € OFFERTS", chance:2},
-    {name:"1 PRODUIT OFFERT", chance:1},
-    {name:"RETENTE LA PROCHAINE FOIS", chance:58}
+    ...Array.from({length:16}, () => ({name:"RETENTE", chance:1})),
+    ...Array.from({length:5}, () => ({name:"-10 %", chance:1})),
+    ...Array.from({length:4}, () => ({name:"-20 %", chance:1})),
+    ...Array.from({length:3}, () => ({name:"LIVRAISON", chance:1})),
+    {name:"20 € OFFERTS", chance:1},
+    {name:"1 PRODUIT OFFERT", chance:1}
 ];
   const colors = ["#0756a5","#087fc5","#06366e",
                   "#00aaff","#102b59","#0874a8","#071b3c"];
@@ -767,7 +767,7 @@ opacity: 0.25;
       ctx.moveTo(cx,cy);
       ctx.arc(cx,cy,radius,start+angle,start+arc+angle);
       ctx.closePath();
-      ctx.fillStyle=colors[i];
+      ctx.fillStyle=colors[i % colors.length];
       ctx.fill();
       ctx.strokeStyle="#65d9ff";
       ctx.lineWidth=3;
@@ -778,7 +778,7 @@ opacity: 0.25;
       ctx.rotate(start+arc/2+angle);
       ctx.textAlign="right";
       ctx.fillStyle="white";
-      ctx.font="bold 22px Arial";
+      ctx.font="bold 12px Arial";
       ctx.shadowColor="#00aaff";
       ctx.shadowBlur=8;
       ctx.fillText(p.name,260,8);
