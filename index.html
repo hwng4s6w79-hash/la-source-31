@@ -240,7 +240,12 @@
   <p>QUALITÉ PREMIUM ⭐️</p>
   <span class="open-button">✦ OUVRIR LA CATÉGORIE ✦</span>
 </article>
-      <article class="product"><img src="A2.png.PNG" alt="Photo article" class="product-photo"><h3>DOUCE 🍫🍁🚬</h3><p>QUALITÉ PREMIUM ⭐️</p></article>
+      <article class="product category-trigger" id="douceTrigger">
+  <img src="A2.png.PNG" alt="Photo article" class="product-photo">
+  <h3>DOUCE 🍫🍁</h3>
+  <p>QUALITÉ PREMIUM ⭐</p>
+  <span class="open-button">✦ OUVRIR LA CATÉGORIE ✦</span>
+</article>
     
   
 </section>
@@ -275,7 +280,37 @@
     ← RETOUR
   </button>
 </section>
+<section id="doucePanel" class="category-panel">
+  <h2 class="section-title">DOUCE 🍫🍁</h2>
 
+  <div class="category-products">
+
+    <article class="category-item">
+      <h3>ARTICLE 1</h3>
+      <p>Découvrir</p>
+    </article>
+
+    <article class="category-item">
+      <h3>ARTICLE 2</h3>
+      <p>Découvrir</p>
+    </article>
+
+    <article class="category-item">
+      <h3>ARTICLE 3</h3>
+      <p>Découvrir</p>
+    </article>
+
+    <article class="category-item">
+      <h3>ARTICLE 4</h3>
+      <p>Découvrir</p>
+    </article>
+
+  </div>
+
+  <button class="back-category" id="backDouce">
+    ← RETOUR
+  </button>
+</section>
   <nav>
     <a href="#"><b>⌂</b>Accueil</a><a href="#catalogue"><b>▦</b>Menu</a><a href="#"><b>♡</b>Favoris</a><a href="#"><b>◉</b>Profil</a>
   </nav>
@@ -543,6 +578,32 @@
 });
 })();
 </script>
-    
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const trigger = document.getElementById("douceTrigger");
+  const panel = document.getElementById("doucePanel");
+  const catalogue = document.querySelector("section.grid");
+  const back = document.getElementById("backDouce");
+
+  if (!trigger || !panel || !catalogue || !back) {
+    console.error("Élément DOUCE introuvable");
+    return;
+  }
+
+  trigger.addEventListener("click", () => {
+    catalogue.style.display = "none";
+    panel.style.display = "block";
+    panel.classList.add("active");
+    panel.scrollIntoView({ behavior: "smooth" });
+  });
+
+  back.addEventListener("click", () => {
+    panel.classList.remove("active");
+    panel.style.display = "none";
+    catalogue.style.display = "grid";
+    catalogue.scrollIntoView({ behavior: "smooth" });
+  });
+  })();
+</script>
 </body>
 </html>
