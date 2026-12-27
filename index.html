@@ -1267,7 +1267,40 @@ overflow-wrap: break-word;
   background: linear-gradient(90deg, #087dff, #00c5f5);
   box-shadow: 0 0 18px rgba(0, 160, 255, 0.5);
 }
+.festif-start {
+  position: relative;
+  overflow: hidden;
+  animation: festivePulse 2s ease-in-out infinite;
+  border: 2px solid #65eaff;
+}
 
+.festif-start::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(
+    110deg,
+    transparent 40%,
+    rgba(255,255,255,0.5) 50%,
+    transparent 60%
+  );
+  animation: festiveShine 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes festivePulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #008cff, 0 0 30px #00cfff;
+  }
+  50% {
+    box-shadow: 0 0 25px #00cfff, 0 0 45px #008cff;
+  }
+}
+
+@keyframes festiveShine {
+  from { transform: translateX(-60%) rotate(0deg); }
+  to { transform: translateX(60%) rotate(0deg); }
+}
 </style>
 
 <script>
