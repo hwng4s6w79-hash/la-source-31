@@ -1190,6 +1190,29 @@ opacity: 0.25;
     transform: translateY(-7px) rotate(15deg) scale(1.2);
   }
 }
+  
+.festif-title {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  width: 100%;
+  gap: 10px;
+  font-size: clamp(20px, 5vw, 30px);
+  letter-spacing: 1px;
+}
+
+.festif-title .festif-star {
+  flex-shrink: 0;
+  font-size: 25px;
+}
+
+.festif-title {
+  min-width: 0;
+}
+
 </style>
 
 <script>
