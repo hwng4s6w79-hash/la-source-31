@@ -128,6 +128,66 @@
   box-shadow: 0 0 15px #008cff88;
   animation: neonPulse 2s infinite alternate;
 }
+    /* IMPULSION LUMINEUSE AU CLIC */
+.category-trigger {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.category-trigger:active {
+  transform: scale(.94);
+  box-shadow: 0 0 35px #00c8ff,
+              0 0 65px #006bff;
+}
+
+/* ONDE ELECTRIQUE */
+.category-trigger::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 50%;
+  top: 50%;
+  border: 2px solid #65eaff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.category-trigger.ripple::after {
+  animation: electricWave .75s ease-out;
+}
+
+@keyframes electricWave {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+    box-shadow: 0 0 15px #00c8ff;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(18);
+    opacity: 0;
+    box-shadow: 0 0 35px #00c8ff;
+  }
+}
+
+/* FLASH BLEU */
+.category-trigger.flash {
+  animation: electricFlash .55s ease;
+}
+
+@keyframes electricFlash {
+  0% { filter: brightness(1); }
+  45% {
+    filter: brightness(2);
+    box-shadow: 0 0 45px #00c8ff;
+  }
+  100% { filter: brightness(1); }
+}
   </style>
 </head>
 <body>
@@ -445,8 +505,14 @@
     catalogue.scrollIntoView({ behavior: "smooth" });
   }
 
-  trigger.addEventListener("click", openFestif);
-  back.addEventListener("click", closeFestif);
+  trigger.addEventListener("click", () => {
+  trigger.classList.remove("ripple", "flash");
+  void trigger.offsetWidth;
+
+  trigger.classList.add("ripple", "flash");
+
+  setTimeout(openFestif, 550);
+});
 })();
 </script>
     
