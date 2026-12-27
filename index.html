@@ -189,17 +189,19 @@
   100% { filter: brightness(1); }
 }
     .open-button {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 11px 20px;
+  display: block;
+  width: fit-content;
+  max-width: 85%;
+  margin: 12px auto 0;
+  padding: 9px 18px;
   border: 1px solid #42d9ff;
-  border-radius: 30px;
+  border-radius: 25px;
   color: white;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 900;
+  text-align: center;
   background: linear-gradient(120deg,#0055ff,#00cfff);
-  box-shadow: 0 0 12px #008cff,
-              0 0 28px #008cff;
+  box-shadow: 0 0 12px #008cff, 0 0 25px #008cff;
   animation: buttonPulse 1.5s ease-in-out infinite alternate;
 }
 
