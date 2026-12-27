@@ -188,6 +188,31 @@
   }
   100% { filter: brightness(1); }
 }
+    .open-button {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 11px 20px;
+  border: 1px solid #42d9ff;
+  border-radius: 30px;
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
+  background: linear-gradient(120deg,#0055ff,#00cfff);
+  box-shadow: 0 0 12px #008cff,
+              0 0 28px #008cff;
+  animation: buttonPulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes buttonPulse {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 10px #008cff;
+  }
+  to {
+    transform: scale(1.07);
+    box-shadow: 0 0 25px #00cfff, 0 0 45px #006bff;
+  }
+}
   </style>
 </head>
 <body>
@@ -211,6 +236,7 @@
   <img src="A3.png.PNG" alt="Photo article" class="product-photo">
   <h3>FÉSTIF ❄️🦄🍪</h3>
   <p>QUALITÉ PREMIUM ⭐️</p>
+  <span class="open-button">✦ OUVRIR LA CATÉGORIE ✦</span>
 </article>
       <article class="product"><img src="A2.png.PNG" alt="Photo article" class="product-photo"><h3>DOUCE 🍫🍁🚬</h3><p>QUALITÉ PREMIUM ⭐️</p></article>
     
