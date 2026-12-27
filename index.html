@@ -560,29 +560,54 @@ background: rgba(0, 234, 255, 0.18);
   box-shadow:0 0 25px #008cff;
 }
 .pointer {
-  position:absolute;
-  z-index:2;
-  top:-13px;
-  left:50%;
-  transform:translateX(-50%);
-  border-left:17px solid transparent;
-  border-right:17px solid transparent;
-  border-top:35px solid white;
-  filter:drop-shadow(0 0 8px #00aaff);
+    position: absolute;
+    z-index: 5;
+    top: -18px;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    transform: translateX(-50%) rotate(-45deg);
+    background: #e51d32;
+    border: 4px solid #ffd45c;
+    border-radius: 50% 50% 50% 0;
+    box-shadow: 0 0 12px #ffb800;
+}
+
+.pointer::after {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ffe17a;
+    border-radius: 50%;
+    top: 6px;
+    left: 6px;
 }
 #spin {
-    background: linear-gradient(110deg, #ff3cac, #ff8a00, #ffe600, #00eaff, #087bff);
-    background-size: 300% 300%;
-    animation: festiveButton 3s ease infinite;
-    border: 2px solid #ffffff;
-    border-radius: 35px;
+    background: linear-gradient(
+        180deg,
+        #fff2a6 0%,
+        #ffc928 35%,
+        #ffae00 70%,
+        #d98500 100%
+    );
+
+    border: 3px solid #ffe17a;
+    border-radius: 50px;
     padding: 18px 48px;
-    color: white;
+
+    color: #281500;
     font-weight: 900;
     font-size: 20px;
     letter-spacing: 1px;
-    box-shadow: 0 0 15px #00eaff, 0 0 30px #ff3cac;
-    text-shadow: 0 0 8px white;
+
+    box-shadow:
+        0 5px 0 #9c5b00,
+        0 0 18px #ffbf00,
+        0 0 35px rgba(255, 184, 0, 0.6);
+
+    text-shadow: none;
+    cursor: pointer;
 }
 #spin.menu-glow {
     animation: menuGlow 1.3s ease-in-out;
@@ -596,8 +621,24 @@ background: rgba(0, 234, 255, 0.18);
 }
 #spin:disabled {opacity:.5}
 #result {
-  color:#40caff;
-  text-shadow:0 0 12px #008cff;
+    display: block;
+    margin: 25px auto 10px;
+    padding: 22px 15px;
+
+    background: linear-gradient(145deg, #172235, #101827);
+    border: 2px solid #35445e;
+    border-radius: 45px;
+
+    color: #ffe17a;
+    font-size: 21px;
+    font-weight: 800;
+
+    text-shadow: 0 0 12px #ffbf00;
+    box-shadow: 0 0 15px rgba(255, 191, 0, 0.12);
+}
+
+#result::before {
+    content: "🎁 ";
 }
   
 #wheel-section {
@@ -750,6 +791,44 @@ opacity: 0.25;
     color: #FFD700 !important;
     text-shadow: 0 0 6px #FFD700, 0 0 12px #FFB800;
 }
+  /* GRAND CADRE PREMIUM DORE */
+#wheel-section {
+    box-sizing: border-box;
+    width: 92%;
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 30px 18px;
+
+    background: linear-gradient(145deg, #172235, #080f1c);
+
+    border: 3px solid #ffd45c;
+    border-radius: 35px;
+
+    box-shadow:
+        0 0 12px #ffbf00,
+        0 0 30px rgba(255, 184, 0, 0.35),
+        inset 0 0 25px rgba(255, 191, 0, 0.08);
+}
+
+/* TITRE DORE */
+#wheel-section h2 {
+    color: #ffd45c !important;
+    text-shadow:
+        0 0 8px #ffbf00,
+        0 0 20px #ffae00 !important;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+/* SOUS-TITRE */
+#wheel-section p {
+    color: #ffffff;
+}
+
+/* ESPACEMENT */
+#wheel-section .wheel-wrap {
+    margin: 25px auto;
+}
 </style>
 
 <script>
@@ -772,9 +851,15 @@ for (let i = prizes.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [prizes[i], prizes[j]] = [prizes[j], prizes[i]];
 }
-  const colors = ["#0756a5","#087fc5","#06366e",
-                  "#00aaff","#102b59","#0874a8","#071b3c"];
-
+ const colors = [
+    "#ffb800",
+    "#e91e63",
+    "#7800cc",
+    "#00a85a",
+    "#ff2525",
+    "#0875e1",
+    "#a000d5"
+];
   const total = prizes.reduce((s,p)=>s+p.chance,0);
   let angle = 0;
   let spinning = false;
@@ -792,9 +877,12 @@ for (let i = prizes.length - 1; i > 0; i--) {
       ctx.closePath();
       ctx.fillStyle=colors[i % colors.length];
       ctx.fill();
-      ctx.strokeStyle="#65d9ff";
-      ctx.lineWidth=3;
-      ctx.stroke();
+      ctx.strokeStyle = "#ffd45c";
+ctx.lineWidth = 4;
+ctx.shadowColor = "#ffb800";
+ctx.shadowBlur = 12;
+ctx.stroke();
+ctx.shadowBlur = 0;
 
       ctx.save();
       ctx.translate(cx,cy);
@@ -816,19 +904,27 @@ for (let i = 0; i < 30; i++) {
 
     ctx.beginPath();
     ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#d9fbff";
-    ctx.shadowColor = "#00eaff";
-    ctx.shadowBlur = 14;
+    ctx.fillStyle = "#fff2a6";
+ctx.shadowColor = "#ffbf00";
+ctx.shadowBlur = 14;
     ctx.fill();
 }
 ctx.shadowBlur = 0;
     ctx.beginPath();
     ctx.arc(cx,cy,35,0,Math.PI*2);
-    ctx.fillStyle="#00152e";
+    ctx.fillStyle = "#d99500";
     ctx.fill();
-    ctx.strokeStyle="#45d4ff";
+    ctx.strokeStyle="#ffe17a";
     ctx.lineWidth=5;
     ctx.stroke();
+    ctx.fillStyle = "#fff2a6";
+ctx.font = "bold 38px Arial";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.shadowColor = "#ffbf00";
+ctx.shadowBlur = 12;
+ctx.fillText("★", cx, cy);
+ctx.shadowBlur = 0;
   }
 
   function choosePrize() {
