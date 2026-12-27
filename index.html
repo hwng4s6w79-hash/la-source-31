@@ -94,6 +94,40 @@
   50% { opacity: 1; transform: scale(1.08); }
   100% { opacity: 0; transform: scale(1.2); }
 }
+    .category-panel {
+  display: none;
+  opacity: 0;
+  transform: translateY(25px);
+}
+
+.category-panel.active {
+  display: block;
+  animation: festifOpen .6s ease forwards;
+}
+
+@keyframes festifOpen {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.category-products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.category-item {
+  background: linear-gradient(145deg,#0b2444,#020b19);
+  border: 1px solid #00aaff;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 0 15px #008cff88;
+  animation: neonPulse 2s infinite alternate;
+}
   </style>
 </head>
 <body>
@@ -121,6 +155,37 @@
       <article class="product"><img src="A2.png.PNG" alt="Photo article" class="product-photo"><h3>DOUCE 🍫🍁🚬</h3><p>QUALITÉ PREMIUM ⭐️</p></article>
     
   
+</section>
+    <section id="festifPanel" class="category-panel">
+  <h2 class="section-title">FESTIF</h2>
+
+  <div class="category-products">
+
+    <article class="category-item">
+      <h3>ARTICLE 1</h3>
+      <p>Découvrir</p>
+    </article>
+
+    <article class="category-item">
+      <h3>ARTICLE 2</h3>
+      <p>Découvrir</p>
+    </article>
+
+    <article class="category-item">
+      <h3>ARTICLE 3</h3>
+      <p>Découvrir</p>
+    </article>
+
+    <article class="category-item">
+      <h3>ARTICLE 4</h3>
+      <p>Découvrir</p>
+    </article>
+
+  </div>
+
+  <button class="back-category" id="backFestif">
+    ← RETOUR
+  </button>
 </section>
 
   <nav>
@@ -359,6 +424,31 @@
   });
 })();
 </script>
+<script>
+(() => {
+  const trigger = document.getElementById("festifTrigger");
+  const panel = document.getElementById("festifPanel");
+  const catalogue = document.querySelector(".grid");
+  const back = document.getElementById("backFestif");
 
+  if (!trigger || !panel || !catalogue || !back) return;
+
+  function openFestif() {
+    catalogue.style.display = "none";
+    panel.classList.add("active");
+    panel.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function closeFestif() {
+    panel.classList.remove("active");
+    catalogue.style.display = "grid";
+    catalogue.scrollIntoView({ behavior: "smooth" });
+  }
+
+  trigger.addEventListener("click", openFestif);
+  back.addEventListener("click", closeFestif);
+})();
+</script>
+    
 </body>
 </html>
