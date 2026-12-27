@@ -1581,5 +1581,165 @@ setInterval(() => changeReview(1), 4000);
     }
 });
 </script>
+    <div id="albumModal" class="album-modal">
+  <div class="album-window">
+
+    <button class="album-close"
+      onclick="closeAlbum()">×</button>
+
+    <div class="album-gallery">
+      <img id="albumMainImage"
+        src="ALBUM.jpg"
+        alt="Pochette de l'album">
+
+      <div class="album-thumbnails">
+        <img src="ALBUM.jpg" alt="Pochette">
+        <img src="ALBUM2.jpg" alt="Dos de l'album">
+        <img src="ALBUM3.jpg" alt="Visuel intérieur">
+      </div>
+    </div>
+
+    <div class="album-details">
+      <h2 id="albumArtist">LA MAFFRE</h2>
+      <h1 id="albumTitle">NOUVEL ALBUM</h1>
+
+      <div class="album-stars">★★★★★
+        <span>(128 avis)</span>
+      </div>
+
+      <p class="album-description">
+        Découvrez le nouvel album et ses titres.
+      </p>
+
+      <h3>Éditions disponibles</h3>
+
+      <div class="edition-option">
+        <label>
+          <input type="radio" name="edition"
+            value="CD" checked>
+          CD
+        </label>
+      </div>
+
+      <div class="edition-option">
+        <label>
+          <input type="radio" name="edition"
+            value="Vinyle">
+          Vinyle
+        </label>
+      </div>
+
+      <div class="edition-option">
+        <label>
+          <input type="radio" name="edition"
+            value="Numérique">
+          Numérique
+        </label>
+      </div>
+
+      <button class="album-add"
+        onclick="addMusicAlbum()">
+        Ajouter au panier
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+.album-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #020817;
+  color: white;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.album-window {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  border: 2px solid #168cff;
+  border-radius: 25px;
+  background: #031329;
+  box-shadow: 0 0 30px #007bff;
+}
+
+.album-close {
+  float: right;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 32px;
+}
+
+.album-gallery img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.album-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.album-thumbnails img {
+  width: 30%;
+}
+
+.album-details {
+  padding: 15px 0;
+}
+
+.album-details h1 {
+  font-size: 30px;
+  color: white;
+}
+
+.album-stars {
+  color: #ffd21c;
+  font-size: 22px;
+}
+
+.album-stars span {
+  color: #9db5d9;
+  font-size: 14px;
+}
+
+.edition-option {
+  padding: 16px;
+  margin: 10px 0;
+  border: 1px solid #168cff;
+  border-radius: 15px;
+}
+
+.album-add {
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  border-radius: 40px;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  background: linear-gradient(90deg,#008cff,#004dff);
+  box-shadow: 0 0 20px #008cff;
+}
+</style>
+
+<script>
+function closeAlbum() {
+  document.getElementById("albumModal").style.display = "none";
+}
+
+function addMusicAlbum() {
+  const edition = document.querySelector(
+    'input[name="edition"]:checked'
+  ).value;
+
+  alert("Édition musicale sélectionnée : " + edition);
+}
+</script>
 </body>
 </html>
