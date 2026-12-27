@@ -223,7 +223,86 @@
     background-attachment: fixed;
     min-height: 100vh;
 }
-  </style>
+ /* STYLE CARROUSEL CLIENTS */
+.reviews {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.reviews h2 {
+    color: #fff;
+    font-size: 23px;
+    text-shadow: 0 0 12px #008cff;
+}
+
+.reviews-subtitle {
+    color: #55baff;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.review-slider {
+    overflow: hidden;
+    border: 1px solid #008cff;
+    border-radius: 18px;
+    box-shadow: 0 0 15px #008cff;
+}
+
+.review-track {
+    display: flex;
+    transition: transform .6s ease;
+}
+
+.review-card {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    background: #071426;
+}
+
+.review-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.review-card h3 {
+    color: white;
+}
+
+.review-card p {
+    color: #b9d9ff;
+}
+
+.review-stars {
+    color: #38baff;
+    font-size: 20px;
+}
+
+.review-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 18px;
+}
+
+.review-controls button {
+    background: #071426;
+    color: #40baff;
+    border: 1px solid #008cff;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+}
+
+#review-count {
+    color: #55baff;
+} </style>
 </head>
 <body>
   <main class="wrap">
@@ -240,6 +319,90 @@
       <p>N•1 Sur la région Toulousaine 📍 ! nous somme disponible avec un large choix parmis nos best seller ⭐️</p>
       <a class="cta" href="#catalogue">COMMANDER ICI</a>
     </section>
+    <section class="reviews">
+    <h2>ILS NOUS FONT CONFIANCE</h2>
+    <p class="reviews-subtitle">LES RETOURS DE NOS CLIENTS</p>
+
+    <div class="review-slider">
+        <div class="review-track" id="reviewTrack">
+
+<div class="review-card">
+<img src="client1.jpg" alt="Client 1">
+<div class="review-stars">★★★★★</div>
+<h3>Client 1</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client2.jpg" alt="Client 2">
+<div class="review-stars">★★★★★</div>
+<h3>Client 2</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client3.jpg" alt="Client 3">
+<div class="review-stars">★★★★★</div>
+<h3>Client 3</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client4.jpg" alt="Client 4">
+<div class="review-stars">★★★★★</div>
+<h3>Client 4</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client5.jpg" alt="Client 5">
+<div class="review-stars">★★★★★</div>
+<h3>Client 5</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client6.jpg" alt="Client 6">
+<div class="review-stars">★★★★★</div>
+<h3>Client 6</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client7.jpg" alt="Client 7">
+<div class="review-stars">★★★★★</div>
+<h3>Client 7</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client8.jpg" alt="Client 8">
+<div class="review-stars">★★★★★</div>
+<h3>Client 8</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client9.jpg" alt="Client 9">
+<div class="review-stars">★★★★★</div>
+<h3>Client 9</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+
+<div class="review-card">
+<img src="client10.jpg" alt="Client 10">
+<div class="review-stars">★★★★★</div>
+<h3>Client 10</h3>
+<p>« Avis client à ajouter. »</p>
+</div>
+        </div>
+</div>
+    <div class="review-controls">
+        <button type="button" onclick="changeReview(-1)">‹</button>
+        <span id="review-count">01 / 10</span>
+        <button type="button" onclick="changeReview(1)">›</button>
+    </div>
+</section>
     <h2 class="section-title" id="catalogue">Nos produits 🍭</h2>
     <section class="grid">
      <article class="product category-trigger" id="festifTrigger">
@@ -612,6 +775,28 @@ document.addEventListener("DOMContentLoaded", () => {
     catalogue.scrollIntoView({ behavior: "smooth" });
   });
   })();
+</script>
+    <script>
+let currentReview = 0;
+
+const track = document.getElementById("reviewTrack");
+const totalReviews = track.children.length;
+
+function updateReview() {
+    track.style.transform =
+        `translateX(-${currentReview * 100}%)`;
+
+    document.getElementById("review-count").textContent =
+        `${String(currentReview + 1).padStart(2, "0")} / ${String(totalReviews).padStart(2, "0")}`;
+}
+
+function changeReview(direction) {
+    currentReview =
+        (currentReview + direction + totalReviews) % totalReviews;
+    updateReview();
+}
+
+setInterval(() => changeReview(1), 4000);
 </script>
 </body>
 </html>
