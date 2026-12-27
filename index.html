@@ -894,14 +894,19 @@ document.addEventListener("DOMContentLoaded", () => {
     catalogue.style.display = "none";
     panel.style.display = "block";
     panel.classList.add("active");
-    panel.scrollIntoView({ behavior: "smooth" });
-  });
+  window.scrollTo({
+    top: panel.getBoundingClientRect().top + window.scrollY - (window.innerHeight - panel.offsetHeight) / 2,
+    behavior: "smooth"
+});
 
   back.addEventListener("click", () => {
     panel.classList.remove("active");
     panel.style.display = "none";
     catalogue.style.display = "grid";
-    catalogue.scrollIntoView({ behavior: "smooth" });
+ window.scrollTo({
+    top: catalogue.getBoundingClientRect().top + window.scrollY - 100,
+    behavior: "smooth"
+});
   });
   })();
 </script>
