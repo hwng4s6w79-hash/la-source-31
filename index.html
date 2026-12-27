@@ -655,6 +655,18 @@ opacity: 0.25;
     animation: neon3D 2s linear infinite reverse;
 }
 
+  .review-card {
+    overflow: visible;
+}
+
+.review-card::before {
+    pointer-events: none;
+}
+
+.review-card::after {
+    pointer-events: none;
+}
+  
 @keyframes neon3D {
     from {
         filter: hue-rotate(0deg);
@@ -663,6 +675,33 @@ opacity: 0.25;
     to {
         filter: hue-rotate(35deg);
         transform: perspective(500px) rotateZ(360deg);
+    }
+}
+  /* PARTICULES LUMINEUSES */
+.review-card .spark {
+    position: absolute;
+    z-index: 5;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #d9faff;
+    box-shadow:
+        0 0 6px #00eaff,
+        0 0 14px #008cff,
+        0 0 22px #ffffff;
+    pointer-events: none;
+    animation: sparkFloat 2.5s ease-out infinite;
+}
+
+@keyframes sparkFloat {
+    0% {
+        opacity: 0;
+        transform: translate3d(0,0,0) scale(.3);
+    }
+    20% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translate3d(25px,-55px,20px) scale(0);
     }
 }
 </style>
@@ -860,6 +899,17 @@ function changeReview(direction) {
 }
 
 setInterval(() => changeReview(1), 4000);
+      setInterval(() => changeReview(1), 4000);
+      document.querySelectorAll('.review-card').forEach(card => {
+    for (let i = 0; i < 12; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'spark';
+        spark.style.left = Math.random() * 100 + '%';
+        spark.style.top = Math.random() * 100 + '%';
+        spark.style.animationDelay = Math.random() * 3 + 's';
+        card.appendChild(spark);
+    }
+});
 </script>
 </body>
 </html>
