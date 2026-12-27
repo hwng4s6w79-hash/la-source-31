@@ -826,6 +826,14 @@ ctx.shadowBlur = 0;
 
   button.addEventListener("click",()=>{
     if(spinning) return;
+    const derniere = Number(localStorage.getItem("roueDate") || 0);
+
+if(Date.now() - derniere < 86400000) {
+    result.textContent = "Reviens dans 24 heures pour rejouer !";
+    return;
+}
+
+localStorage.setItem("roueDate", Date.now());
     spinning=true;
     document.querySelector(".wheel-wrap").animate(
   [
