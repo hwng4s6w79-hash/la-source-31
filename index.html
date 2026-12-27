@@ -584,7 +584,11 @@ background: rgba(0, 234, 255, 0.18);
     box-shadow: 0 0 15px #00eaff, 0 0 30px #ff3cac;
     text-shadow: 0 0 8px white;
 }
-
+#spin.menu-glow {
+    animation: menuGlow 1.3s ease-in-out;
+    outline: 2px solid #00eaff;
+    background: rgba(0, 234, 255, 0.18);
+}
 @keyframes festiveButton {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -836,6 +840,9 @@ ctx.shadowBlur = 0;
 
   button.addEventListener("click",()=>{
     if(spinning) return;
+    button.classList.remove("menu-glow");
+void button.offsetWidth;
+button.classList.add("menu-glow");
     const derniere = Number(localStorage.getItem("roueDate") || 0);
 
 if(Date.now() - derniere < 86400000) {
