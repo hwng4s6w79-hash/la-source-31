@@ -452,7 +452,7 @@ background: rgba(0, 234, 255, 0.18);
     <section id="festifPanel" class="category-panel">
       
 <div class="festif-welcome">
-  <h2>MENU FESTIVITÉ 🎉</h2>
+  <h2>🎉 MENU DES FESTIVITÉ 🎉</h2>
   <p>Découvrez notre menu soigneusement selectioné pour vous ! laissez-vous tenter par la vrai qualité!</p>
   <button class="festif-start" onclick="document.getElementById('festifProducts').scrollIntoView({behavior:'smooth'})">
     C'EST PARTI !
@@ -1250,7 +1250,8 @@ opacity: 0.25;
 
 .festif-welcome p {
   color: #b9d2ed;
-  white-space: nowrap;
+  white-space: normal;
+overflow-wrap: break-word;
   font-size: clamp(10px, 3vw, 15px);
   margin-bottom: 20px;
 }
