@@ -450,7 +450,8 @@ background: rgba(0, 234, 255, 0.18);
   
 </section>
     <section id="festifPanel" class="category-panel">
-      <h2 class="festif-title">
+     <h2 class="festif-title">
+  <span class="festif-star">★</span>
   NOS BEST SELLERS
   <span class="festif-star">★</span>
 </h2>
@@ -1149,7 +1150,46 @@ opacity: 0.25;
     transform: translateY(-8px) rotate(15deg) scale(1.2);
   }
 }
+.festif-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-shadow:
+    0 0 8px #00baff,
+    0 0 18px #008cff,
+    0 0 35px #00baff;
+}
 
+.festif-star {
+  color: #ffd700;
+  font-size: 30px;
+  display: inline-block;
+  text-shadow:
+    0 0 8px #ffd700,
+    0 0 18px #ffae00,
+    0 0 30px #ffd700;
+  animation: starMove 2s ease-in-out infinite;
+}
+
+.festif-star:first-child {
+  animation-delay: 0.5s;
+}
+
+@keyframes starMove {
+  0%, 100% {
+    transform: translateY(0) rotate(-12deg) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) rotate(15deg) scale(1.2);
+  }
+}
 </style>
 
 <script>
