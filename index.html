@@ -742,12 +742,12 @@ opacity: 0.25;
   const result = document.getElementById("result");
 
   const prizes = [
-  {name:"-10 %", chance:7.75},
-  {name:"-20 %", chance:4.75},
-  {name:"Livraison offerte", chance:4.75},
-  {name:"30 € offerts", chance:2.75},
-  {name:"1 PRODUIT OFFERT", chance:1},
-  {name:"RETENTE LA PROCHAINE FOIS", chance:75}
+    {name:"-10 %", chance:17},
+    {name:"-20 %", chance:12},
+    {name:"Livraison offerte", chance:10},
+    {name:"20 € OFFERTS", chance:2},
+    {name:"1 PRODUIT OFFERT", chance:1},
+    {name:"RETENTE LA PROCHAINE FOIS", chance:58}
 ];
   const colors = ["#0756a5","#087fc5","#06366e",
                   "#00aaff","#102b59","#0874a8","#071b3c"];
@@ -809,6 +809,13 @@ opacity: 0.25;
   button.addEventListener("click",()=>{
     if(spinning) return;
     spinning=true;
+    document.querySelector(".wheel-wrap").animate(
+  [
+    {filter:"drop-shadow(0 0 18px #00aaff) brightness(1)"},
+    {filter:"drop-shadow(0 0 45px #00eaff) brightness(1.6)"}
+  ],
+  {duration:500,iterations:10,direction:"alternate"}
+);
     button.disabled=true;
     result.textContent="La roue tourne...";
 
