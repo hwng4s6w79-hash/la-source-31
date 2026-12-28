@@ -999,19 +999,25 @@ opacity: 0.25;
     margin: 25px auto;
 }
   /* FORMAT COMPACT DE LA ROUE */
-#wheel-section {
-    width: calc(100% - 28px);
-    max-width: 380px;
-    margin: 20px auto;
-    padding: 20px 14px;
-    box-sizing: border-box;
-    border-radius: 28px;
+
+#wheel-section .wheel-wrap {
+  margin: 10px auto;
 }
+
+#wheel-section {
+  width: calc(100% - 28px);
+  max-width: 340px;
+  margin: 10px auto;
+  padding: 12px 10px;
+  box-sizing: border-box;
+  border-radius: 22px;
+}
+
 
 /* TITRE COMPACT */
 #wheel-section h2 {
-    font-size: 21px !important;
-    margin: 8px 0;
+    font-size: 17px !important;
+    margin: 4px 0;
 }
 
 /* SOUS-TITRE */
@@ -1021,11 +1027,13 @@ opacity: 0.25;
 }
 
 /* ROUE PLUS PETITE */
+
 #wheel-section .wheel-wrap {
-    width: min(72vw, 260px);
-    max-width: 260px;
-    margin: 16px auto;
+  width: min(68vw, 230px);
+  max-width: 230px;
+  margin: 10px auto;
 }
+
 
 #wheel-section canvas {
     width: 100%;
@@ -1034,25 +1042,31 @@ opacity: 0.25;
 }
 
 /* BOUTON */
+
 #spin {
-    padding: 13px 34px;
-    font-size: 17px;
+  padding: 10px 22px;
+  font-size: 15px;
 }
 
+
 /* RESULTAT */
+
 #result {
-    padding: 14px 12px;
-    margin: 16px auto 5px;
-    font-size: 17px;
+  padding: 9px 10px;
+  margin: 10px auto 4px;
+  font-size: 14px;
 }
-  #wheel-section h2::before {
-    content: "♛";
-    display: block;
-    color: #ffd45c;
-    font-size: 30px;
-    margin-bottom: 4px;
-    text-shadow: 0 0 12px #ffbf00;
+
+ 
+#wheel-section h2::before {
+  content: "♛";
+  display: block;
+  color: #ffd45c;
+  font-size: 21px;
+  margin-bottom: 3px;
+  text-shadow: 0 0 12px #ffbf00;
 }
+
   .product-photo {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -1068,11 +1082,11 @@ opacity: 0.25;
 }
 /* ESPACE CONTACT 2.0 */
 #contact-section {
-  margin: 18px 20px;
-  padding: 14px 12px;
+  margin: 10px 12px;
+  padding: 9px 9px;
   background: linear-gradient(145deg, #061a31, #07101f);
   border: 1.5px solid #087bff;
-  border-radius: 17px;
+  border-radius: 13px;
   box-shadow: 0 0 14px #087bff33;
   text-align: center;
   animation: contactGlow 3s ease-in-out infinite alternate;
@@ -1080,9 +1094,9 @@ opacity: 0.25;
 
 #contact-section h2 {
   color: #20baff;
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 800;
-  margin: 0 0 12px;
+  margin: 0 0 7px;
   text-shadow: 0 0 8px #087bff;
 }
 
@@ -1110,23 +1124,29 @@ opacity: 0.25;
 
 
 
+
 .contact-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 6px 12px;
-  margin: 6px 0;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 10px;
+  margin: 4px 0;
   background: linear-gradient(110deg, #071629, #0b2340);
   border: 1px solid #087bff;
-  border-radius: 12px;
+  border-radius: 10px;
   color: white;
   text-decoration: none;
   font-weight: 800;
-  font-size: 14px;
-  box-shadow: 0 0 8px #087bff22;
+  font-size: 12px;
+  box-shadow: 0 0 10px #087bff33;
   transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px #087bff88;
 }
 
 .contact-btn:active {
@@ -1163,15 +1183,17 @@ opacity: 0.25;
   }
 }
 
+
 .contact-icon {
-  font-size: 23px;
+  font-size: 20px;
   color: #20baff;
 }
 
 .contact-arrow {
   color: #20baff;
-  font-size: 25px;
+  font-size: 18px;
 }
+
 .album-prices summary {
   cursor: pointer;
   font-weight: bold;
