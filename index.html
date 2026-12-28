@@ -1067,13 +1067,44 @@ opacity: 0.25;
 }
 /* ESPACE CONTACT 2.0 */
 #contact-section {
-  margin: 30px 12px;
-  padding: 22px 14px;
-  background: linear-gradient(160deg, #061a31, #07101f);
-  border: 2px solid #087bff;
-  border-radius: 22px;
-  box-shadow: 0 0 18px #007bff44;
+  margin: 18px 20px;
+  padding: 14px 12px;
+  background: linear-gradient(145deg, #061a31, #07101f);
+  border: 1.5px solid #087bff;
+  border-radius: 17px;
+  box-shadow: 0 0 14px #087bff33;
   text-align: center;
+  animation: contactGlow 3s ease-in-out infinite alternate;
+}
+
+#contact-section h2 {
+  color: #20baff;
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0 0 12px;
+  text-shadow: 0 0 8px #087bff;
+}
+
+@keyframes contactGlow {
+  from {
+    box-shadow: 0 0 8px #087bff33;
+  }
+  to {
+    box-shadow: 0 0 22px #087bff88;
+  }
+}
+  .contact-btn:focus-visible {
+  outline: 2px solid #20baff;
+  outline-offset: 3px;
+}
+
+.contact-btn:active .contact-logo {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 8px #20baff);
+}
+
+.contact-logo {
+  transition: transform .25s ease, filter .25s ease;
 }
 
 #contact-section h2 {
@@ -1087,15 +1118,56 @@ opacity: 0.25;
 .contact-btn {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 13px 15px;
-  margin: 12px 0;
-  background: #061326;
+  justify-content: flex-start;
+  gap: 14px;
+  min-height: 54px;
+  padding: 9px 13px;
+  margin: 8px 0;
+  background: linear-gradient(110deg, #071b32, #0a1021);
   border: 1px solid #087bff;
-  border-radius: 15px;
+  border-radius: 13px;
   color: white;
   text-decoration: none;
   font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 0 8px #087bff22;
+  transition: transform .25s ease, box-shadow .25s ease,
+              border-color .25s ease;
+  animation: contactAppear .55s ease both;
+}
+
+.contact-btn:active {
+  transform: scale(.96);
+  box-shadow: 0 0 22px #087bff;
+  border-color: #42d4ff;
+}
+
+.contact-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.contact-btn span:not(.contact-arrow) {
+  flex: 1;
+}
+
+.contact-arrow {
+  margin-left: auto;
+  color: #20baff;
+  font-size: 21px;
+}
+
+@keyframes contactAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .contact-icon {
