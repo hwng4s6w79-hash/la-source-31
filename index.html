@@ -453,13 +453,13 @@ background: rgba(0, 234, 255, 0.18);
     <section class="grid">
      <article class="product category-trigger" id="festifTrigger">
   <img src="A3.png.PNG" alt="Photo article" class="product-photo">
-  <h3>FÉSTIF ❄️🦄🍪</h3>
+  <h3>FÉSTIF ❄️🍪</h3>
   <p>QUALITÉ PREMIUM ⭐️</p>
   <span class="open-button">✦ SHOP 🛒 ✦</span>
 </article>
       <article class="product category-trigger" id="douceTrigger">
   <img src="A2.png.PNG" alt="Photo article" class="product-photo">
-  <h3>DOUCE 🍫🍁🚬</h3>
+  <h3>DOUCE 🍫🍁</h3>
   <p>QUALITÉ PREMIUM ⭐</p>
   <span class="open-button">✦ SHOP 🛒✦</span>
 </article>
@@ -2070,7 +2070,139 @@ function addMusicAlbum() {
     </div>
   </div>
 </div>
+    
 
+<!-- FICHE PRODUIT ALBUM 2 -->
+<div id="albumMusic3" class="album-modal">
+  <div class="album-window">
+
+    <button class="album-close"
+      onclick="closeMusic3()">×</button>
+
+    <div class="album-gallery">
+      <img src="PRO1.png.mov"
+           id="musicCover3"
+           alt="Pochette MUSIC COK€">
+
+      <div class="album-thumbnails">
+        <img src="PRO2.png.jpg" alt="">
+        <img src="PRO3.png.JPG" alt="">
+        <img src="PRO4.png.png" alt="">
+      </div>
+    </div>
+
+    <div class="album-details">
+      <h2></h2>
+      <h1>HÉROÏN PURE 🇦🇫</h1>
+
+      <div class="album-stars">
+        ★★★★ <span>113</span>
+      </div>
+
+      <p class="album-description">
+        43% De pureté, a consommé avec modération ⚠️
+      </p>
+
+      <h3>NOS PRIX 💶 </h3>
+
+      <div class="edition-option">1G - 40€ 💶</div>
+      <div class="edition-option">2G - 80€ 💶</div>
+      <div class="edition-option">5G - 200€ 💶</div>
+      <div class="edition-option">10G - 380€ 💶</div>
+
+      <h3>NOS PACK 🎁</h3>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition3"
+          value="Standard">
+        2G + 1G COKE - 100€ 💶
+      </label>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Deluxe">
+        5G + 2G COKE - 240€ 💶
+      </label>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Collector">
+        10G + 5G - 500€ ❄️
+      </label>
+
+      <button class="album-add"
+        onclick="addMusic3()">
+        AJOUTER AU PANIER
+      </button>
+    </div>
+  </div>
+</div>
+    
+<!-- FICHE PRODUIT ALBUM 4-->
+<div id="albumMusic4" class="album-modal">
+  <div class="album-window">
+
+    <button class="album-close"
+      onclick="closeMusic4()">×</button>
+
+    <div class="album-gallery">
+      <img src="PRO1.png.mov"
+           id="musicCover2"
+           alt="Pochette MUSIC COK€">
+
+      <div class="album-thumbnails">
+        <img src="PRO2.png.jpg" alt="">
+        <img src="PRO3.png.JPG" alt="">
+        <img src="PRO4.png.png" alt="">
+      </div>
+    </div>
+
+    <div class="album-details">
+      <h2></h2>
+      <h1>HÉROÏN PURE 🇦🇫</h1>
+
+      <div class="album-stars">
+        ★★★★ <span>113</span>
+      </div>
+
+      <p class="album-description">
+        43% De pureté, a consommé avec modération ⚠️
+      </p>
+
+      <h3>NOS PRIX 💶 </h3>
+
+      <div class="edition-option">1G - 40€ 💶</div>
+      <div class="edition-option">2G - 80€ 💶</div>
+      <div class="edition-option">5G - 200€ 💶</div>
+      <div class="edition-option">10G - 380€ 💶</div>
+
+      <h3>NOS PACK 🎁</h3>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition4"
+          value="Standard">
+        2G + 1G COKE - 100€ 💶
+      </label>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Deluxe">
+        5G + 2G COKE - 240€ 💶
+      </label>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Collector">
+        10G + 5G - 500€ ❄️
+      </label>
+
+      <button class="album-add"
+        onclick="addMusic4()">
+        AJOUTER AU PANIER
+      </button>
+    </div>
+  </div>
+</div>
 <style>
 #albumMusic2 {
   display:none;
@@ -2184,6 +2316,46 @@ function addMusic2() {
   }
 
   alert("Album MUSIC COK€ : " + selected.value);
+}
+  function openMusic3() {
+  document.getElementById("albumMusic3").style.display = "block";
+}
+
+function closeMusic3() {
+  document.getElementById("albumMusic3").style.display = "none";
+}
+
+function openMusic4() {
+  document.getElementById("albumMusic4").style.display = "block";
+}
+
+function closeMusic4() {
+  document.getElementById("albumMusic4").style.display = "none";
+}
+  function addMusic3() {
+  const selected = document.querySelector(
+    'input[name="musicEdition3"]:checked'
+  );
+
+  if (!selected) {
+    alert("Sélectionne une édition.");
+    return;
+  }
+
+  alert("Album 3 : " + selected.value);
+}
+
+function addMusic4() {
+  const selected = document.querySelector(
+    'input[name="musicEdition4"]:checked'
+  );
+
+  if (!selected) {
+    alert("Sélectionne une édition.");
+    return;
+  }
+
+  alert("Album 4 : " + selected.value);
 }
 </script>
 
