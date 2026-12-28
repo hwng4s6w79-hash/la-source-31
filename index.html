@@ -1135,8 +1135,8 @@ opacity: 0.25;
 }
 
 .contact-logo {
-  width: 48px;
-  height: 48px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -1449,6 +1449,76 @@ overflow-wrap: break-word;
 @keyframes festiveShine {
   from { transform: translateX(-60%) rotate(0deg); }
   to { transform: translateX(60%) rotate(0deg); }
+}
+  /* CONTACT 2.0 — DESIGN COMPACT PREMIUM */
+#contact-section {
+  margin: 14px 18px !important;
+  padding: 14px 13px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg,#071b32,#050d1c) !important;
+  border: 1px solid #168cff !important;
+  box-shadow: 0 0 12px #087bff33, inset 0 0 18px #087bff0d !important;
+  animation: contactEnter .55s ease both;
+}
+
+#contact-section h2 {
+  font-size: 16px !important;
+  margin: 0 0 12px !important;
+  letter-spacing: .5px;
+}
+
+#contact-section .contact-btn {
+  min-height: 58px !important;
+  padding: 7px 12px !important;
+  margin: 8px 0 !important;
+  gap: 13px !important;
+  justify-content: flex-start !important;
+  border-radius: 15px !important;
+  background: linear-gradient(110deg,#0b2039,#071326) !important;
+  border: 1px solid #168cff !important;
+  box-shadow: 0 3px 10px #0005 !important;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+
+#contact-section .contact-logo {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+  flex-shrink: 0;
+}
+
+#contact-section .contact-btn span:not(.contact-arrow) {
+  flex: 1;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: .7px;
+}
+
+#contact-section .contact-arrow {
+  margin-left: auto;
+  font-size: 21px !important;
+}
+
+#contact-section .contact-btn:nth-of-type(2) {
+  border-color: #168cff !important;
+}
+
+#contact-section .contact-btn:nth-of-type(3) {
+  border-color: #19c878 !important;
+}
+
+#contact-section .contact-btn:nth-of-type(4) {
+  border-color: #8465ff !important;
+}
+
+#contact-section .contact-btn:active {
+  transform: scale(.97) !important;
+  box-shadow: 0 0 18px #168cff88 !important;
+}
+
+@keyframes contactEnter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 </style>
 
