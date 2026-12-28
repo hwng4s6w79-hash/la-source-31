@@ -434,7 +434,7 @@ background: rgba(0, 234, 255, 0.18);
 </section>
     <h2 class="section-title" id="catalogue"></h2>
     <section class="grid">
-     <article class="product category-trigger" id="festifTrigger">
+     <article class="product category-trigger" id="festifTrigger" onclick="openAlbum()">
   <img src="A3.png.PNG" alt="Photo article" class="product-photo">
   <h3>FÉSTIF ❄️🦄🍪</h3>
   <p>QUALITÉ PREMIUM ⭐️</p>
@@ -1732,6 +1732,9 @@ setInterval(() => changeReview(1), 4000);
 <script>
 function closeAlbum() {
   document.getElementById("albumModal").style.display = "none";
+}
+  function openAlbum() {
+    document.getElementById("albumModal").style.display = "block";
 }
 
 function addMusicAlbum() {
