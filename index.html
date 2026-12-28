@@ -532,6 +532,7 @@ background: rgba(0, 234, 255, 0.18);
     <article class="category-item">
       <img
   src="PRODUIT3.png.PNG"
+        onclick="openMusic2()"
   alt=""
   class="product-photo"
 >
@@ -1767,5 +1768,188 @@ function addMusicAlbum() {
   alert("Édition musicale sélectionnée : " + edition);
 }
 </script>
+    
+<!-- FICHE PRODUIT ALBUM 2 -->
+<div id="albumMusic2" class="album-modal">
+  <div class="album-window">
+
+    <button class="album-close"
+      onclick="closeMusic2()">×</button>
+
+    <div class="album-gallery">
+      <img src="MUSIC-COKE.png"
+           id="musicCover2"
+           alt="Pochette MUSIC COK€">
+
+      <div class="album-thumbnails">
+        <img src="MUSIC-COKE-2.png" alt="">
+        <img src="MUSIC-COKE-3.png" alt="">
+        <img src="MUSIC-COKE-4.png" alt="">
+      </div>
+    </div>
+
+    <div class="album-details">
+      <h2>LA MAFFRE</h2>
+      <h1>MUSIC COK€</h1>
+
+      <div class="album-stars">
+        ★★★★★ <span>Album musical</span>
+      </div>
+
+      <p class="album-description">
+        Découvrez le deuxième album de La Maffre.
+      </p>
+
+      <h3>TRACKLIST</h3>
+
+      <div class="edition-option">01 — TITRE 1</div>
+      <div class="edition-option">02 — TITRE 2</div>
+      <div class="edition-option">03 — TITRE 3</div>
+      <div class="edition-option">04 — TITRE 4</div>
+
+      <h3>FORMULES</h3>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Standard">
+        Édition Standard — TARIF
+      </label>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Deluxe">
+        Édition Deluxe — TARIF
+      </label>
+
+      <label class="edition-option">
+        <input type="radio" name="musicEdition2"
+          value="Collector">
+        Édition Collector — TARIF
+      </label>
+
+      <button class="album-add"
+        onclick="addMusic2()">
+        AJOUTER AU PANIER
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+#albumMusic2 {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#020817;
+  color:white;
+  padding:15px;
+  overflow-y:auto;
+}
+
+#albumMusic2 .album-window {
+  max-width:900px;
+  margin:20px auto;
+  padding:20px;
+  border:2px solid #168cff;
+  border-radius:25px;
+  background:#031329;
+  box-shadow:0 0 30px #007bff;
+}
+
+#albumMusic2 .album-close {
+  float:right;
+  background:transparent;
+  color:white;
+  border:0;
+  font-size:32px;
+  cursor:pointer;
+}
+
+#albumMusic2 .album-gallery img {
+  width:100%;
+  border-radius:15px;
+}
+
+#albumMusic2 .album-thumbnails {
+  display:flex;
+  gap:12px;
+  margin-top:12px;
+}
+
+#albumMusic2 .album-thumbnails img {
+  width:30%;
+}
+
+#albumMusic2 .album-details {
+  padding:15px 0;
+}
+
+#albumMusic2 h1 {
+  font-size:30px;
+  color:white;
+}
+
+#albumMusic2 h3 {
+  color:#21baff;
+}
+
+#albumMusic2 .album-stars {
+  color:#ffd21c;
+  font-size:22px;
+}
+
+#albumMusic2 .album-description {
+  color:#b5c9e8;
+}
+
+#albumMusic2 .edition-option {
+  display:block;
+  padding:16px;
+  margin:10px 0;
+  border:1px solid #168cff;
+  border-radius:15px;
+  background:#061c37;
+}
+
+#albumMusic2 .album-add {
+  width:100%;
+  padding:18px;
+  border:0;
+  border-radius:40px;
+  color:white;
+  font-size:18px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#008cff,#004dff);
+  box-shadow:0 0 20px #008cff;
+  cursor:pointer;
+}
+</style>
+
+<script>
+function openMusic2() {
+  document.getElementById("albumMusic2")
+    .style.display = "block";
+}
+
+function closeMusic2() {
+  document.getElementById("albumMusic2")
+    .style.display = "none";
+}
+
+function addMusic2() {
+  const selected = document.querySelector(
+    'input[name="musicEdition2"]:checked'
+  );
+
+  if (!selected) {
+    alert("Sélectionne une édition.");
+    return;
+  }
+
+  alert("Album MUSIC COK€ : " + selected.value);
+}
+</script>
+
 </body>
 </html>
