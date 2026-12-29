@@ -1798,19 +1798,29 @@ document.addEventListener("DOMContentLoaded", () => {
     const trigger = document.getElementById("douceTrigger");
     const panel = document.getElementById("doucePanel");
     const back = document.getElementById("backDouce");
-
+  const hero = document.querySelector(".hero");
+const wheel = document.getElementById("wheel-section");
+  
+const contact = document.getElementById("contact-section");
+  
     if (!trigger || !panel || !back) {
         console.error("DOUCE : élément introuvable");
         return;
     }
 
     trigger.addEventListener("click", () => {
+      if (hero) hero.style.display = "none";
+if (wheel) wheel.style.display = "none";
+      if (contact) contact.style.display = "none";
         panel.style.display = "block";
         panel.classList.add("active");
         panel.scrollIntoView({ behavior: "smooth" });
     });
 
     back.addEventListener("click", () => {
+      if (hero) hero.style.display = "";
+if (wheel) wheel.style.display = "";
+      if (contact) contact.style.display = "";
         panel.classList.remove("active");
         panel.style.display = "none";
     });
