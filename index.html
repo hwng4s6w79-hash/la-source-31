@@ -546,8 +546,14 @@ background: rgba(0, 234, 255, 0.18);
 </details>
 
     </article>
-
-    <article class="category-item">
+   
+      <article class="category-item">
+  <img
+    src="IMAGE_ALBUM3.png"
+    onclick="openMusic3()"
+    alt="Album 3"
+    class="product-photo"
+  >
       <img
   src="PRODUIT3.png.PNG"
   alt=""
@@ -583,7 +589,13 @@ background: rgba(0, 234, 255, 0.18);
 
     </article>
 
-    <article class="category-item">
+      <article class="category-item">
+  <img
+    src="IMAGE_ALBUM4.png"
+    onclick="openMusic4()"
+    alt="Album 4"
+    class="product-photo"
+  >
       <img
   src="PRODUIT4.png.PNG"
   alt=""
@@ -2072,7 +2084,7 @@ function addMusicAlbum() {
 </div>
     
 
-<!-- FICHE PRODUIT ALBUM 2 -->
+<!-- FICHE PRODUIT ALBUM 3 -->
 <div id="albumMusic3" class="album-modal">
   <div class="album-window">
 
@@ -2302,6 +2314,25 @@ function openMusic2() {
 
 function closeMusic2() {
   document.getElementById("albumMusic2")
+    .style.display = "none";
+}
+  function openMusic3() {
+  document.getElementById("albumMusic3")
+    .style.display = "block";
+}
+
+function closeMusic3() {
+  document.getElementById("albumMusic3")
+    .style.display = "none";
+}
+
+function openMusic4() {
+  document.getElementById("albumMusic4")
+    .style.display = "block";
+}
+
+function closeMusic4() {
+  document.getElementById("albumMusic4")
     .style.display = "none";
 }
 
