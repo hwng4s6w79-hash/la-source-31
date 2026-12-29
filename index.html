@@ -647,23 +647,37 @@ background: rgba(0, 234, 255, 0.18);
   <div class="category-products">
 
     <article class="category-item" onclick="openDouce1()">
-      <h3>FILTRÉ 73u 🍫</h3>
-      <p>Découvrir</p>
+
+      <button class="douce-price-btn" onclick="openDouce1()">
+  Voir les prix
+</button>
+      
+      <h3>FILTRÉ 73u 🍫 </h3>
+      <button class="douce-price-btn" onclick="openDouce1()">
+  Voir les prix
+</button>
     </article>
 
     <article class="category-item" onclick="openDouce2()">
+      
       <h3>FILTRÉ 120u 🍫</h3>
-      <p>Découvrir</p>
+      <button class="douce-price-btn" onclick="openDouce1()">
+  Voir les prix
+</button>
     </article>
 
     <article class="category-item" onclick="openDouce3()">
       <h3>WEED SPAIN 🇪🇸</h3>
-      <p>Découvrir</p>
+      <button class="douce-price-btn" onclick="openDouce1()">
+  Voir les prix
+</button>
     </article>
 
     <article class="category-item" onclick="openDouce4()">
       <h3>WEED G13 🍇</h3>
-      <p>Découvrir</p>
+    <button class="douce-price-btn" onclick="openDouce1()">
+  Voir les prix
+</button>
     </article>
 
   </div>
@@ -2368,6 +2382,38 @@ Tout droit sorti du Labo India 👍🏼
   box-shadow:0 0 20px #008cff;
   cursor:pointer;
 }
+
+/* BOUTONS DORES DOUCE */
+
+#doucePanel .douce-price-btn {
+  position: relative;
+  overflow: hidden;
+  width: 85%;
+  padding: 18px 12px;
+  border: 3px solid #d6a532;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #805000, #d6a532, #ffe88a, #b8860b);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(255,190,40,0.6),
+              0 0 18px rgba(255,190,40,0.35);
+  animation: goldGlow 2s ease-in-out infinite;
+}
+
+#doucePanel .douce-price-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,0.8), transparent);
+  transform: skewX(-25deg);
+  animation: goldShine 3s infinite;
+}
+  
 </style>
 
 <script>
