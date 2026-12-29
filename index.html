@@ -1779,58 +1779,27 @@ if (reviews) reviews.style.display = "";
   back.addEventListener("click", closeFestif);
 })();
 </script>
-    <script>
+   <script>
 document.addEventListener("DOMContentLoaded", () => {
-  const trigger = document.getElementById("douceTrigger");
-  const panel = document.getElementById("doucePanel");
-  const back = document.getElementById("backDouce");
+    const trigger = document.getElementById("douceTrigger");
+    const panel = document.getElementById("doucePanel");
+    const back = document.getElementById("backDouce");
 
-  if (!trigger || !panel || !back) {
-    console.error("DOUCE : élément HTML introuvable", {
-      trigger: !!trigger,
-      panel: !!panel,
-      back: !!back
+    if (!trigger || !panel || !back) {
+        console.error("DOUCE : élément introuvable");
+        return;
+    }
+
+    trigger.addEventListener("click", () => {
+        panel.style.display = "block";
+        panel.classList.add("active");
+        panel.scrollIntoView({ behavior: "smooth" });
     });
-    return;
-  }
 
-  const catalogue = panel.querySelector(".category-products");
-  const wheel = document.getElementById("wheel-section");
-  const reviews = document.querySelector(".reviews");
-
-  if (!catalogue) {
-    console.error("DOUCE : grille category-products introuvable");
-    return;
-  }
-
-  trigger.addEventListener("click", () => {
-    catalogue.style.display = "none";
-
-    if (wheel) wheel.style.display = "none";
-    if (reviews) reviews.style.display = "none";
-
-    panel.style.display = "block";
-    panel.classList.add("active");
-
-    window.scrollTo({
-      top: panel.getBoundingClientRect().top + window.scrollY - 100,
-      behavior: "smooth"
+    back.addEventListener("click", () => {
+        panel.classList.remove("active");
+        panel.style.display = "none";
     });
-  });
-
-  back.addEventListener("click", () => {
-    panel.classList.remove("active");
-    panel.style.display = "none";
-    catalogue.style.display = "grid";
-
-    if (wheel) wheel.style.display = "";
-    if (reviews) reviews.style.display = "";
-
-    window.scrollTo({
-      top: catalogue.getBoundingClientRect().top + window.scrollY - 100,
-      behavior: "smooth"
-    });
-  });
 });
 </script>
     <script>
