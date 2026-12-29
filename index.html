@@ -1783,47 +1783,55 @@ if (reviews) reviews.style.display = "";
 document.addEventListener("DOMContentLoaded", () => {
   const trigger = document.getElementById("douceTrigger");
   const panel = document.getElementById("doucePanel");
-const catalogue = panel.querySelector(".category-products");
   const back = document.getElementById("backDouce");
-  const wheel = document.getElementById("wheel-section");
-const reviews = document.querySelector(".reviews");
 
-  if (!trigger || !panel || !catalogue || !back) {
-    alert("trigger=" + !!trigger + " | panel=" + !!panel + " | catalogue=" + !!catalogue + " | back=" + !!back);
-
-console.error("DOUCE DEBUG", {
-  trigger: !!trigger,
-  panel: !!panel,
-  catalogue: !!catalogue,
-  back: !!back
-});
+  if (!trigger || !panel || !back) {
+    console.error("DOUCE : élément HTML introuvable", {
+      trigger: !!trigger,
+      panel: !!panel,
+      back: !!back
+    });
     return;
-}
+  }
+
+  const catalogue = panel.querySelector(".category-products");
+  const wheel = document.getElementById("wheel-section");
+  const reviews = document.querySelector(".reviews");
+
+  if (!catalogue) {
+    console.error("DOUCE : grille category-products introuvable");
+    return;
+  }
 
   trigger.addEventListener("click", () => {
     catalogue.style.display = "none";
+
     if (wheel) wheel.style.display = "none";
-if (reviews) reviews.style.display = "none";
+    if (reviews) reviews.style.display = "none";
+
     panel.style.display = "block";
     panel.classList.add("active");
-  window.scrollTo({
-    top: panel.getBoundingClientRect().top + window.scrollY - (window.innerHeight - panel.offsetHeight) / 2,
-    behavior: "smooth"
-});
+
+    window.scrollTo({
+      top: panel.getBoundingClientRect().top + window.scrollY - 100,
+      behavior: "smooth"
+    });
+  });
 
   back.addEventListener("click", () => {
     panel.classList.remove("active");
     panel.style.display = "none";
     catalogue.style.display = "grid";
+
     if (wheel) wheel.style.display = "";
-if (reviews) reviews.style.display = "";
- window.scrollTo({
-    top: catalogue.getBoundingClientRect().top + window.scrollY - 100,
-    behavior: "smooth"
-});
-    
-  });
+    if (reviews) reviews.style.display = "";
+
+    window.scrollTo({
+      top: catalogue.getBoundingClientRect().top + window.scrollY - 100,
+      behavior: "smooth"
     });
+  });
+});
 </script>
     <script>
 let currentReview = 0;
