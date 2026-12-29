@@ -630,23 +630,23 @@ background: rgba(0, 234, 255, 0.18);
 
   <div class="category-products">
 
-    <article class="category-item">
-      <h3>ARTICLE 1</h3>
+    <article class="category-item" onclick="openDouce1()">
+      <h3>FILTRÉ 73u 🍫</h3>
       <p>Découvrir</p>
     </article>
 
-    <article class="category-item">
-      <h3>ARTICLE 2</h3>
+    <article class="category-item" onclick="openDouce2()">
+      <h3>FILTRÉ 120u 🍫</h3>
       <p>Découvrir</p>
     </article>
 
-    <article class="category-item">
-      <h3>ARTICLE 3</h3>
+    <article class="category-item" onclick="openDouce3()">
+      <h3>WEED SPAIN 🇪🇸</h3>
       <p>Découvrir</p>
     </article>
 
-    <article class="category-item">
-      <h3>ARTICLE 4</h3>
+    <article class="category-item" onclick="openDouce4()">
+      <h3>WEED G13 🍇</h3>
       <p>Découvrir</p>
     </article>
 
@@ -656,6 +656,35 @@ background: rgba(0, 234, 255, 0.18);
     ← RETOUR
   </button>
 </section>
+
+<!-- FICHES ALBUMS DOUCE -->
+
+<section id="douceAlbum1" class="album-modal" style="display:none;">
+    <button onclick="closeDouce1()">RETOUR</button>
+    <h2>FILTRÉ 73u</h2>
+    <div class="album-content">
+        <!-- Pochette et tracklist à ajouter -->
+    </div>
+</section>
+
+<section id="douceAlbum2" class="album-modal" style="display:none;">
+    <button onclick="closeDouce2()">RETOUR</button>
+    <h2>FILTRÉ 120u</h2>
+    <div class="album-content"></div>
+</section>
+
+<section id="douceAlbum3" class="album-modal" style="display:none;">
+    <button onclick="closeDouce3()">RETOUR</button>
+    <h2>ALBUM 3</h2>
+    <div class="album-content"></div>
+</section>
+
+<section id="douceAlbum4" class="album-modal" style="display:none;">
+    <button onclick="closeDouce4()">RETOUR</button>
+    <h2>ALBUM 4</h2>
+    <div class="album-content"></div>
+</section>
+    
   <nav>
     <a href="index.html"><b>⌂</b>Accueil</a>
 <a href="#catalogue" onclick="this.animate([{boxShadow:'none',outline:'0 solid transparent'},{boxShadow:'0 0 22px #00eaff',outline:'2px solid #00eaff',background:'rgba(0,234,255,.25)'},{boxShadow:'none',outline:'0 solid transparent'}],{duration:1300,easing:'ease-in-out'})"><b>▦</b>Menu</a>
@@ -2347,6 +2376,40 @@ function closeMusic4() {
     .style.display = "none";
 }
 
+// OUVERTURE DES ALBUMS DOUCE
+
+function openDouce1() {
+    document.getElementById("douceAlbum1").style.display = "block";
+}
+
+function closeDouce1() {
+    document.getElementById("douceAlbum1").style.display = "none";
+}
+
+function openDouce2() {
+    document.getElementById("douceAlbum2").style.display = "block";
+}
+
+function closeDouce2() {
+    document.getElementById("douceAlbum2").style.display = "none";
+}
+
+function openDouce3() {
+    document.getElementById("douceAlbum3").style.display = "block";
+}
+
+function closeDouce3() {
+    document.getElementById("douceAlbum3").style.display = "none";
+}
+
+function openDouce4() {
+    document.getElementById("douceAlbum4").style.display = "block";
+}
+
+function closeDouce4() {
+    document.getElementById("douceAlbum4").style.display = "none";
+}
+  
 function addMusic2() {
   const selected = document.querySelector(
     'input[name="musicEdition2"]:checked'
