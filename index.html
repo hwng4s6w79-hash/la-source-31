@@ -1804,6 +1804,8 @@ const wheel = document.getElementById("wheel-section");
 const contact = document.getElementById("contact-section");
   
   const reviews = document.querySelector(".reviews");
+
+  const categoryGrid = document.querySelector("section.grid");
   
     if (!trigger || !panel || !back) {
         console.error("DOUCE : élément introuvable");
@@ -1817,6 +1819,8 @@ if (wheel) wheel.style.display = "none";
 
       if (reviews) reviews.style.display = "none";
       
+if (categoryGrid) categoryGrid.style.display = "none";
+      
         panel.style.display = "block";
         panel.classList.add("active");
         panel.scrollIntoView({ behavior: "smooth" });
@@ -1827,6 +1831,9 @@ if (wheel) wheel.style.display = "none";
 if (wheel) wheel.style.display = "";
       if (contact) contact.style.display = "";
       if (reviews) reviews.style.display = "";
+      if (categoryGrid) categoryGrid.style.display = "";
+
+      
         panel.classList.remove("active");
         panel.style.display = "none";
     });
