@@ -1789,12 +1789,14 @@ const catalogue = document.querySelector("#catalogue").nextElementSibling;
 const reviews = document.querySelector(".reviews");
 
   if (!trigger || !panel || !catalogue || !back) {
-    console.error("DOUCE DEBUG", {
-        trigger: !!trigger,
-        panel: !!panel,
-        catalogue: !!catalogue,
-        back: !!back
-    });
+    alert("trigger=" + !!trigger + " | panel=" + !!panel + " | catalogue=" + !!catalogue + " | back=" + !!back);
+
+console.error("DOUCE DEBUG", {
+  trigger: !!trigger,
+  panel: !!panel,
+  catalogue: !!catalogue,
+  back: !!back
+});
     return;
 }
 
