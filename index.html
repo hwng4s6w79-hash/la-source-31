@@ -1783,7 +1783,7 @@ if (reviews) reviews.style.display = "";
 document.addEventListener("DOMContentLoaded", () => {
   const trigger = document.getElementById("douceTrigger");
   const panel = document.getElementById("doucePanel");
-const catalogue = document.querySelector("#catalogue").nextElementSibling;
+const catalogue = panel.querySelector(".category-products");
   const back = document.getElementById("backDouce");
   const wheel = document.getElementById("wheel-section");
 const reviews = document.querySelector(".reviews");
@@ -1821,7 +1821,9 @@ if (reviews) reviews.style.display = "";
     top: catalogue.getBoundingClientRect().top + window.scrollY - 100,
     behavior: "smooth"
 });
+    
   });
+    });
 </script>
     <script>
 let currentReview = 0;
