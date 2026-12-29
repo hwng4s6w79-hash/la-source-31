@@ -1803,6 +1803,8 @@ const wheel = document.getElementById("wheel-section");
   
 const contact = document.getElementById("contact-section");
   
+  const reviews = document.querySelector(".reviews");
+  
     if (!trigger || !panel || !back) {
         console.error("DOUCE : élément introuvable");
         return;
@@ -1812,6 +1814,9 @@ const contact = document.getElementById("contact-section");
       if (hero) hero.style.display = "none";
 if (wheel) wheel.style.display = "none";
       if (contact) contact.style.display = "none";
+
+      if (reviews) reviews.style.display = "none";
+      
         panel.style.display = "block";
         panel.classList.add("active");
         panel.scrollIntoView({ behavior: "smooth" });
@@ -1821,6 +1826,7 @@ if (wheel) wheel.style.display = "none";
       if (hero) hero.style.display = "";
 if (wheel) wheel.style.display = "";
       if (contact) contact.style.display = "";
+      if (reviews) reviews.style.display = "";
         panel.classList.remove("active");
         panel.style.display = "none";
     });
