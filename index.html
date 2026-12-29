@@ -1783,15 +1783,20 @@ if (reviews) reviews.style.display = "";
 document.addEventListener("DOMContentLoaded", () => {
   const trigger = document.getElementById("douceTrigger");
   const panel = document.getElementById("doucePanel");
-  const catalogue = document.querySelector("#catalogue + section.grid");
+const catalogue = document.querySelector("#catalogue").nextElementSibling;
   const back = document.getElementById("backDouce");
   const wheel = document.getElementById("wheel-section");
 const reviews = document.querySelector(".reviews");
 
   if (!trigger || !panel || !catalogue || !back) {
-    console.error("Élément DOUCE introuvable");
+    console.error("DOUCE DEBUG", {
+        trigger: !!trigger,
+        panel: !!panel,
+        catalogue: !!catalogue,
+        back: !!back
+    });
     return;
-  }
+}
 
   trigger.addEventListener("click", () => {
     catalogue.style.display = "none";
