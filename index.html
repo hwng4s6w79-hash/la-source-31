@@ -647,7 +647,7 @@ background: rgba(0, 234, 255, 0.18);
   <div class="category-products">
 
 
-    <article class="category-item">
+    <article class="category-item" onclick="openDouce2()">
 
       <img src="douce1.jpg" class="douce-cover" alt="Album Douce 1">
       
@@ -662,30 +662,30 @@ background: rgba(0, 234, 255, 0.18);
       <img src="douce1.jpg" class="douce-cover" alt="Album Douce 1">
       
       <h3>FILTRÉ 120u 🍫</h3>
-      <button class="douce-price-btn" onclick="openDouce1()">
+      <button class="douce-price-btn" onclick="openDouce2()">
   Voir les prix
 </button>
     </article>
 
-    <article class="category-item" onclick="openDouce3()">
+<article class="category-item" onclick="openDouce3()">
 
-<img src="douce1.jpg" class="douce-cover" alt="Album Douce 1">
-      
-      <h3>WEED SPAIN 🇪🇸</h3>
-      <button class="douce-price-btn" onclick="openDouce1()">
-  Voir les prix
-</button>
-    </article>
+  <img src="douce2.jpg" class="douce-cover" alt="Album Douce 2">
 
-    <article class="category-item" onclick="openDouce4()">
+  <h3>WEED SPAIN 🇪🇸</h3>
+  <button class="douce-price-btn" onclick="event.stopPropagation(); openDouce3()">
+    Voir les prix
+  </button>
+</article>
 
-<img src="douce1.jpg" class="douce-cover" alt="Album Douce 1">
-      
-      <h3>WEED G13 🍇</h3>
-    <button class="douce-price-btn" onclick="openDouce1()">
-  Voir les prix
-</button>
-    </article>
+<article class="category-item" onclick="openDouce4()">
+
+  <img src="douce3.jpg" class="douce-cover" alt="Album Douce 3">
+
+  <h3>WEED G13 🍇</h3>
+  <button class="douce-price-btn" onclick="event.stopPropagation(); openDouce4()">
+    Voir les prix
+  </button>
+</article>
 
   </div>
 
